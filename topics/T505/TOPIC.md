@@ -1,0 +1,102 @@
+# T505: `AutomorphicForms.GeneralLinear.GodementJacquet`
+
+*Written by `Gemini 4 Carbon at high effort` (`w01`, Phase 2 proof walkthrough).*
+
+## 1. What the topic builds and why
+
+`AutomorphicForms.GeneralLinear.GodementJacquet` (`19` files, `876` lines, `211` declarations) defines the local and global Godement-Jacquet matrix zeta-integral framework, adelic height and band-decay function spaces, parabolic constant-term pairing operators, Capelli/Casimir spherical $L^2$-energy bounds, archimedean oscillatory Whittaker functionals, and rank-induction pole-clearing decomposition statements for $\mathrm{GL}_n$ over number fields.
+
+Within `out/MAP.md` (`MAP_5.md`, `AutomorphicForms` group), `T505` is the foundational analytic interface of `AutomorphicForms.GeneralLinear` (discharged across `T017` `AutomorphicForms.GeneralLinear.Proofs` in `Proofs.GodementJacquet.*`):
+- Upstream, it builds on `T484` (`ConverseTheoremPreliminaries`), `T511` (`TwistsAndSmoothing`), and `T508` (`Background`).
+- Downstream, `T505` feeds `T586` (`WhittakerRays`), `T619` (`BoundedCoefficients`), `T512` (`TemperedEverywhere`), `T480` (`RankinSelbergIntegrals`), `T535` (`ArchimedeanConverse`), `T543` (`ClassicalMaassForms`), `T017` (`AutomorphicForms.GeneralLinear.Proofs`, over `100` import edges), and `T251` (`AutomorphicForms.GeneralLinear.Main`), reaching `23+` of the `29` `Results.*` theorems (foremost `Results.ramanujan_selberg`, `Results.riemann_hypothesis_automorphic_and_sato_tate`, `Results.riemann_hypothesis_standard_and_pairs`, `Results.base_change_induction_strong_artin`, `Results.galois_to_automorphic`, `Results.automorphic_to_galois`, and `Results.functoriality_all_representations`).
+
+---
+
+## 2. The definitions
+
+- **`Mx`, `muM`, `LocalGodementJacquetZeta`, `Ent`, `PolynomialGaussianFunctions`, and `TsF`** (`AutomorphicForms.GeneralLinear.GodementJacquet.Defs:27`, `AutomorphicForms.GeneralLinear.GodementJacquet.Defs:28`, `AutomorphicForms.GeneralLinear.GodementJacquet.Defs:29`, `AutomorphicForms.GeneralLinear.GodementJacquet.Defs:31`, `AutomorphicForms.GeneralLinear.GodementJacquet.Defs:34`, `AutomorphicForms.GeneralLinear.GodementJacquet.Defs:36`):
+  - For a normed measurable field $K$ with additive measure $\mu$ and group homomorphism $j : \mathrm{GL}_n(K) \to H$, `Mx n K` is `Fin n -> Fin n -> K` with product measure $\mathtt{muM}(\mu, n, l) = \mu^{\otimes n l}$, and `LocalGodementJacquetZeta mu j Psi Phi s g` is
+    $$Z(\mu, j, \Psi, \Phi, s, g) \;=\; \int_{M_n(K)} \mathbf{1}_{\mathrm{GL}_n(K)}(x)\, \Phi\bigl(g \cdot j(x)\bigr)\, \Psi(x)\, \|\det x\|^{\,s - \frac{n+1}{2}}\, d\mu^{\otimes n^2}(x).$$
+    **Flag on Measure Normalization:** Classical Godement-Jacquet local integrals integrate against multiplicative Haar measure $|\det x|_K^s\, d^\times x = |\det x|_K^{s - n}\, dx$ (giving shift $s + (n-1)/2$ for standard $L(s, \pi_v)$). Here Lean integrates directly against the **additive** matrix measure $\mu^{\otimes n^2}$ with exponent $s - (n+1)/2$ (absorbing $+n$ into the shift so at $K = \mathbb{R}$ or $k_v$ the standard $L$-factor poles align directly with `s - (n+1)/2 + n = s + (n-1)/2`).
+  - `Ent mu j Psi Phi l` asserts that in some right half-plane $\mathrm{Re}(s) > \sigma$, $l(s) \cdot Z(\mu, j, \Psi, \Phi, s, g) = \sum_{r=1}^N E_r(s) f_r(g)$ for entire functions $E_r : \mathbb{C} \to \mathbb{C}$ (`Differentiable C (E r)`) and functions $f_r : H \to \mathbb{C}$.
+  - `PolynomialGaussianFunctions n` consists of $x \mapsto P(x) e^{-\pi \sum_{a,b} x_{a,b}^2}$ on $M_n(\mathbb{R})$, and `TsF K n` consists of locally constant compactly supported Bruhat-Schwartz functions on $M_n(K)$.
+
+- **`hh`, `HasModerateGrowthOfOrder`, `IsRapidlyDecreasingOnBands`, `ct`, `ModerateHeckeVector`, and `dn`** (`AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:16`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:17`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:18`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:25`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:28`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:35`):
+  - `hh g` is the global adelic matrix height $(1 + \mathrm{nm}(g_\infty)) \prod_v \max(1, \|g_v\|, \|g_v^{-1}\|)$ on $G(k, n) = \mathrm{GL}_n(\mathbb{A}_k)$.
+  - `HasModerateGrowthOfOrder r Phi` requires continuity and $\|\Phi(g)\| \le C \cdot \mathrm{hh}(g)^r$; `IsRapidlyDecreasingOnBands phi` requires that on every log-determinant band $\mathrm{lnd}(g) \in [a, b]$ and every $r \in \mathbb{N}$, $\inf_{\gamma \in \mathrm{GL}_n(k)} \|\varphi(g)\| \, \mathrm{hh}(\gamma g)^r \le C$.
+  - `ct i Phi g` averages $\Phi(\mathrm{uni}(x) g)$ over the $(i, n-i)$-parabolic unipotent radical $x : \mathtt{Blk}(n, i) \to \mathbb{A}_k$; `dn w y e Theta d` pairs $\Theta : G(k, i+l) \to \mathbb{C}$ on the block diagonal $\mathrm{bl}(a, d)$ against $e(a^{-\mathsf{T}}) e^{-(y + l/2)\mathrm{lnd}(a)}$ over the fundamental band measure $\mathtt{mb}(k, i, w)$ ($\mathrm{lnd}(a) \in [0, w)$), normalized by $e^{\frac{i}{2}\mathrm{lnd}(d)}$.
+  *Comparison with classical notion:* Variant of Jacquet-Shalika parabolic descent via pairing a non-zero constant term $\mathrm{ct}_i(\Phi)$ against a smoothed rapid-decay cusp form `ModerateHeckeVector` on the upper-left $\mathrm{GL}_i$-block to isolate an $(i+l) \to l$ inductive step.
+
+- **`ModerateFormSpace`, `GJa`, and `Out`** (`AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:26`, `AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:33`, `AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:35`):
+  `ModerateFormSpace j S a s_0 m h A` packages a non-zero $K_\mathbb{A}$-invariant moderate-growth $\mathbb{C}$-subspace $\mathcal{A}$ with unramified Satake system $a$ outside $S$, $K_p$-finiteness along $j$, and a local zeta-pole relation `Rel` (`AutomorphicForms.GeneralLinear.GodementJacquet.PrincipalSeriesZetaIntegrals:50`) of order $m$ at $s_0$ against $h(s)$. `GJa` axiomatizes entire cleared local Godement-Jacquet $L$-factors $L(f, s)$ on pure cusp forms, and `Out L a s_0 m h` asserts that $a$ decomposes outside some finite set $S$ as a shifted isobaric union $\bigsqcup_p q_v^{y_p} b_p(v)$ of cuspidal systems $(f_p, b_p)$ whose product $h(s) \prod_p L(f_p, s - y_p)$ has analytic vanishing order $\ge m$ at $s_0$.
+
+- **`capelliDeterminant`** (`AutomorphicForms.GeneralLinear.GodementJacquet.CapelliOperator:11`):
+  Column-ordered Capelli determinant $\sum_{\sigma \in S_n} \mathrm{sgn}(\sigma) \prod_{b=0}^{n-1} \bigl(E_{\sigma(b), b} + \delta_{\sigma(b), b}(u + \frac{n-1}{2} - b)\bigr)$ in a $\mathbb{C}$-algebra $R$.
+  *Comparison with classical notion:* Same as Capelli's 1887 central universal enveloping algebra determinant for $\mathfrak{gl}_n$.
+
+---
+
+## 3. The main theorems
+
+1. **Parabolic Constant-Term Satake Divisibility (`St_sat`, `St_dvd`, `ConstantTermSatakeParameters`)** (`AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:76`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:93`, `AutomorphicForms.GeneralLinear.GodementJacquet.HeightsConstantTerms:101`; `St_dvd` proved in `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.SatakeParameters.PolynomialDivisibility:74`):
+   - (`St_sat`) At an unramified place $v$, the $j$-th spherical Hecke coset sum on a $(i, l)$-unipotent-invariant function decomposes over $p_1 + p_2 = j$ with parabolic modulus weights $q_v^{p_1(l - p_2)}$.
+   - (`St_dvd`) If multisets $a, b \subset \mathbb{C}$ ($|a| = i + l$, $|b| = i$) and sequence $x : \mathbb{N} \to \mathbb{C}$ satisfy $\sum_{p_1 + p_2 = j} e_{p_1}(b) x_{p_2} = e_j(a) x_0$ for all $j \le i + l$, then $x_0 \ne 0 \implies b \le a$, and $b \le a \implies x_r = e_r(a - b) x_0$ for all $r \le l$.
+   - (`ConstantTermSatakeParameters`) If $\Theta$ has unramified Satake multiset $a$ at $v \notin S$ and $e$ is a `ModerateHeckeVector` with Satake multiset $b(v)$, then $\mathrm{dn}(w, y, e, \Theta) \ne 0$ forces the shifted multiset $q_v^{-y} b(v) \le a$, and $\mathrm{dn}(w, y, e, \Theta)$ inherits the difference Satake multiset $a - q_v^{-y} b(v)$.
+
+2. **Godement-Jacquet Pole-Clearing Rank Induction (`PoleClearingRankInduction`, `St_up`, `St_down`, `St_end`)** (`AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:86`, `AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:96`, `AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:102`, `AutomorphicForms.GeneralLinear.GodementJacquet.RankInduction:108`; supporting proofs in `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.EntireFamilies.Span:12` and `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.ConstantTerms.FullConstantTerm:10`):
+   Every `ModerateFormSpace` $\mathcal{A} \subseteq C(G(k, n), \mathbb{C})$ of rational-unipotent-invariant functions over a totally real field $k$ satisfies `Out L a s_0 m h`: its Satake system $a$ factors outside a finite set of places into real-shifted cuspidal systems $(y_p, f_p, b_p)$ whose Godement-Jacquet $L$-factors absorb the order-$m$ pole relation at $s_0$.
+
+3. **Archimedean Oscillatory Whittaker Functional Construction (`WhittakerInductionStep` and `ExistsRealWhittakerFunctional`)** (`AutomorphicForms.GeneralLinear.GodementJacquet.RealPrincipalSeries:94`, `AutomorphicForms.GeneralLinear.GodementJacquet.RealPrincipalSeries:98`; proved in `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.WhittakerFunctional.RealPlace:50`):
+   For every $n \in \mathbb{N}$ and bounded archimedean parameter $c : \mathbb{N} \to \mathbb{N} \times \mathbb{C}$ (`Bd c`), there exists a non-zero $\mathbb{C}$-linear Whittaker functional $l$ on `SmoothRealPrincipalSeries n c` bounded by $\mathrm{O}(n)$-derivatives and satisfying $l(R_y f) = e^{2\pi i\,\mathrm{sup}_0(y)} l(f)$ for all upper-triangular unipotent $y \in U_n(\mathbb{R})$.
+
+4. **Capelli/Casimir Spherical $L^2$-Energy and Orthogonal Cuspidal Multiplicity Bound (`SphericalEnergyEstimate`, `St_half`, `OrthogonalCuspidalFamilyCardBound`)** (`AutomorphicForms.GeneralLinear.GodementJacquet.SphericalSquareEstimates:39`, `AutomorphicForms.GeneralLinear.GodementJacquet.SphericalSquareEstimates:56`, `AutomorphicForms.GeneralLinear.GodementJacquet.SphericalSquareEstimates:59`; orthogonal Bessel/Cauchy-Schwarz base in `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.SpectralBounds.OrthogonalSums:24`):
+   $\mathrm{SO}_n(\mathbb{R})$-invariant scalar-fixed automorphic forms with bounded sum-zero infinitesimal character $l$ satisfy $\|X_p u\|_{L^2}^2 \le A \|u\|_{L^2}^2$ (hence quadratic translation Lipschitz control $\|R_h \varphi - \varphi\|_{L^2}^2 \le c \delta^2 \|\varphi\|_{L^2}^2$ in `St_lip`), yielding a uniform dimension bound $|\mathcal{S}| \le N$ on pairwise $L^2$-orthogonal cuspidal families satisfying $c \|\varphi\|_{L^2}^2 \le \|\alpha * \varphi\|_{L^2}^2$.
+
+---
+
+## 4. The proofs, worked through
+
+### Proof 1: Algebraic Satake Multiset Divisibility under Constant-Term Descent (`St_dvd`)
+
+*Conceptual idea.* When the $(i, l)$-parabolic constant term $\mathrm{ct}_i(\Theta)$ is paired against an eigenform $e$ on $\mathrm{GL}_i$ of Satake multiset $b$, the parabolic Hecke coset expansion `St_sat` produces a convolution identity $\sum_{p_1 + p_2 = j} e_{p_1}(b) x_{p_2} = e_j(a) x_0$ relating the elementary symmetric polynomials of $b$ and $a$ to the Hecke eigenvalues $x_r$ of the descended $\mathrm{GL}_l$-function. `MonicProductDivisibility` packages $(e_{p_1}(b))$ and $(x_{p_2})$ into monic generating polynomials so multiset containment $b \le a$ becomes ordinary polynomial divisibility $P(b) \mid P(a)$ in $\mathbb{C}[X]$.
+
+*Step-by-step derivation (`AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.SatakeParameters.PolynomialDivisibility:8-94`):*
+1. **Monic symmetric generating polynomials (`lines 8-39`):** Define $P(s) = \prod_{r \in s} (X + r) \in \mathbb{C}[X]$ (monic of degree $|s|$ with roots $-s$ and coefficients $[X^u] P(s) = e_{|s|-u}(s)$ for $u \le |s|$, `P_coeff`) and $Q(x) = \mathtt{ReversedCoefficientPolynomial}(l, x) = \sum_{r=0}^l x_r X^{l-r}$ (so $[X^w] Q(x) = x_{l-w}$, `Q_coeff`).
+2. **Coefficient-wise Cauchy product identity (`key`, `lines 42-72`):** Reindexing the antidiagonal sum $w_1 + w_2 = n \le i + l$ via the involution $(p_1, p_2) = (i - w_1, l - w_2)$ (`Finset.sum_nbij'`) identifies $[X^n](P(b) Q(x))$ with $\sum_{p_1 + p_2 = i+l-n} e_{p_1}(b) x_{p_2} = e_{i+l-n}(a) x_0 = [X^n](x_0 P(a))$, proving $P(b) Q(x) = x_0 P(a)$.
+3. **Root divisibility and quotient coefficients (`main`, `lines 74-94`):** If $x_0 \ne 0$, multiplying by $x_0^{-1}$ gives $P(b) \mid P(a)$; `roots.le_of_dvd` gives $-b \le -a$, and injectivity of negation gives $b \le a$. Conversely, if $b \le a$, $P(a) = P(b) P(a - b)$; cancelling the non-zero monic polynomial $P(b)$ (`mul_left_cancel_0`) gives $Q(x) = x_0 P(a - b)$, whose $(l - r)$-th coefficient yields $x_r = e_r(a - b) x_0$.
+
+---
+
+### Proof 2: Entire-Family Interpolation, Rank-Induction Order Transfer, and Real Whittaker Descent
+
+*Step-by-step derivation:*
+1. **Entire-family finite-point interpolation (`AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.EntireFamilies.Span:12-50`):** Given an entire linear combination $F(s, y) = \sum_{r=1}^N E_r(s) f_r(y)$, the $\mathbb{C}$-span of $\{F(s, \cdot) \mid \mathrm{Re}(s) > \sigma\}$ lies inside $\mathrm{span}_{\mathbb{C}}\{f_1, \dots, f_N\}$ and is therefore finite-dimensional (`fd`). Applying `St_fin1` extracts sample points $x_1, \dots, x_M$ with $\mathrm{Re}(x_i) > \sigma$ and coefficient functions $c_i(s)$ in $\mathrm{span}_{\mathbb{C}}\{F(\cdot, y)\}$ (hence entire, `ext`) such that $F(s, y) = \sum_{i=1}^M c_i(s) F(x_i, y)$ for $\mathrm{Re}(s) > \sigma$, which extends to all $s \in \mathbb{C}$ by analytic continuation (`AnalyticOnNhd.eq_of_eventuallyEq`, `line 43`). Together with the absolute convergence bound `GodementJacquetVectorDecay.bound` (`lines 55-84`), this expresses cleared zeta integrals as entire combinations of fixed right-half-plane specializations inside `ModerateHeckeVector`.
+2. **Pole-clearing rank induction (`RankInduction:86-108` and `AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.ConstantTerms.FullConstantTerm:10-62`):** Given $\mathcal{A}$ in rank $n$:
+   - Choose the smallest $i \in \{1, \dots, n\}$ such that $\mathrm{ct}_i(\Phi) \ne 0$ for some $\Phi \in \mathcal{A}$ (guaranteed to exist since $\mathrm{ct}_n(\Phi) = \Phi$ by `constantTerm_full_eq_self`, `FullConstantTerm:45`).
+   - `St_up` isolates a subspace $\mathcal{B}$ of $(i, n-i)$-cuspidal constant terms (`PP z c Theta`), and `St_down` pairs $\mathcal{B}$ via $\mathrm{dn}(w, y, e, \Theta)$ against a `ModerateHeckeVector` $e$ attached to a rank-$i$ cusp form $f$, splitting off the shifted factor $L(f, s - y)$ via `PoleClearingRankInduction` (which factors $(i + l) \times (i + l)$ matrix integrals through `FirstBlockZetaIntegral` and `St_dz2`) to produce a rank-$(n - i)$ `ModerateFormSpace` for $s \mapsto h(s) L(f, s - y)$.
+   - At rank $l = 0$, `zt0` (`FullConstantTerm:31`) evaluates the $0 \times 0$ zeta integral to $\Phi(g) \Psi(\mathrm{default})$, and `RankInduction.ord` (`FullConstantTerm:10`) deduces $\mathrm{analyticOrderAt}(h \cdot \prod_p L(f_p, \cdot - y_p), s_0) \ge m$ from $(s - s_0)^m A(s) = H(s) T(s)$ with $T(s_0) \ne 0$ via `AnalyticOnNhd.eq_of_eventuallyEq` and `analyticOrderAt_mul`.
+3. **Jacquet oscillatory integral descent for real Whittaker functionals (`AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.WhittakerFunctional.RealPlace:13-105`):** Starting from the long Weyl translate $T_0 f(g) = f(w_n g)$ (`LongElementTranslateInvariance`, equivariant at level $l = n$), `descend` (`line 39`) applies $n - 1$ steps of `WhittakerInductionStep` ($T \mapsto \mathrm{osc}_l(F, T(\cdot))$ with smooth bump $F$ near $e_l$, `RealPrincipalSeries:25-29`) to reach level $l = 1$. By `chr` (`line 13`), `Eqz 1 (T f)` implies full unipotent character equivariance $T f(y g) = e^{2\pi i\,\mathrm{sup}_0(y)} T f(g)$. Evaluating $l(f) = T f(1)$ on `SmoothRealPrincipalSeries n c` (already a $\mathbb{C}$-vector space by `St_ext`) and testing on a non-negative Bruhat-cell bump vector $f$ with $f(w_n) = 1$ (`St_bump`, `lines 96-104`) gives $\mathrm{Re}(T f(1)) > 0$, hence $l \ne 0$.
+
+---
+
+## 5. What we learn
+
+1. **Additive-measure Godement-Jacquet normalization avoids local singular Haar-measure boundary handling:** Defining `LocalGodementJacquetZeta` (`Defs:29`) directly over $M_n(K)$ with additive measure $\mu^{\otimes n^2}$, indicator $\mathbf{1}_{\mathrm{GL}_n(K)}(x)$, and shifted exponent $s - (n+1)/2$ allows parabolic block decomposition $\int \Psi(\mathrm{bm}(a, y, d))\, dy = \sum_r A_r(a) D_r(d)$ (`Lc.blk`, `PrincipalSeriesZetaIntegrals:37`) to run directly on flat matrix product spaces without singular Jacobian divisions at $\det x = 0$.
+2. **Parabolic descent via band-restricted cusp-form pairing (`dn` + `PoleClearingRankInduction`) replaces Langlands spectral Eisenstein decomposition:** Rather than invoking the full spectral decomposition of $L^2(\mathrm{GL}_n(k)\backslash \mathrm{GL}_n(\mathbb{A}_k))^1$ to factor a non-cuspidal moderate-growth space $\mathcal{A}$ into cuspidal data, `T505` takes the minimal non-vanishing constant term $\mathrm{ct}_i$, pairs it over a finite $\mathrm{lnd}$-band $[0, w)$ against a double-smoothed rapid-decay cusp form $e$ (`dn`), extracts Satake divisibility algebraically (`St_dvd`), and pushes the Godement-Jacquet pole relation `(s - s_0)^m` down by rank induction (`St_up` / `St_down` / `St_end`).
+3. **Bump-cut oscillatory descent constructs non-vanishing archimedean Whittaker functionals without analytic continuation from a cone:** Classical Jacquet Whittaker integrals diverge on overlapping Weyl chambers and require holomorphic continuation in the inducing parameters $c_i$. By inserting a compactly supported frequency bump $F(\xi)$ around $e_l$ in the oscillatory operator `osc l F` (`RealPrincipalSeries:27-29`), `RealWhittakerFunctional` constructs $l$ directly at *arbitrary* bounded parameters `Bd c` while preserving strict positivity on big-Bruhat-cell test functions (`Inv.pos`).
+
+---
+
+## 6. Human sources
+
+- R. Godement and H. Jacquet, *Zeta Functions of Simple Algebras*, Lecture Notes in Mathematics, vol. 260, Springer-Verlag, Berlin-New York, 1972.
+- H. Jacquet, *Fonctions de Whittaker associées aux groupes de Chevalley*, Bulletin de la Société Mathématique de France 95 (1967), pp. 243-309.
+- H. Jacquet and J. A. Shalika, *On Euler products and the classification of automorphic representations. I, II*, American Journal of Mathematics 103 (1981), no. 3, pp. 499-558 and no. 4, pp. 777-815.
+- A. Capelli, *Ueber die Zurückführung der Cayley'schen Operation $\Omega$ auf gewöhnliche Polar-Operationen*, Mathematische Annalen 29 (1887), no. 3, pp. 331-338.
+
+*Notes on attribution and novelty:*
+- `LocalGodementJacquetZeta`, `Ent`, `ZB`, and `ZetaIntegralParabolicReduction` (`Defs`, lines 29 and 31; `PrincipalSeriesZetaIntegrals`, line 47; `LocalMeasures`, line 51) formalize the local and global matrix zeta-integral theory of Godement and Jacquet (1972, Chapter I, Sections 1-6, and Chapter II, Sections 10-13).
+- `capelliDeterminant` and `ColumnDeterminantCoefficients_2` (`CapelliOperator`, line 11; `SphericalSquareEstimates`, line 23) formalize Capelli's central determinant expansion (Capelli 1887, pp. 331-338), while `CuspidalSumHasNoShift` and `St_same` (`RankinSelbergConvergence`, line 21; `IsobaricUniqueness`, line 15) formalize Jacquet-Shalika strong multiplicity one / isobaric uniqueness (Jacquet and Shalika 1981, Part II, Theorem 4.4, pp. 808-812).
+- `ExistsRealWhittakerFunctional` (`RealPrincipalSeries`, line 98) proves non-vanishing continuous Whittaker functionals on real principal series (Jacquet 1967, Section 3), replacing analytic continuation in the quasi-character parameter by bump-localized oscillatory integrals `osc l F` (`WhittakerInductionStep`, line 94), and `St_up` / `St_down` / `St_end` (`RankInduction`, lines 96-108) replace spectral Eisenstein decomposition by direct band-paired parabolic pole-clearing induction (`none found` for those two constructive bypasses; searched: `"oscillatory integral" bump Whittaker functional real principal series without analytic continuation`, `"ModerateFormSpace" constant term band pairing Godement-Jacquet pole clearing induction`).
+
+---

@@ -10,7 +10,7 @@
 2. **Projective Chow covers of proper integral $k$-schemes** (`BlowUps.chow` at `AlgebraicGeometry.BlowUps.Main:13` and `BlowUps.cover` at `AlgebraicGeometry.BlowUps.BlowupCharts:27`): every proper integral $k$-scheme $W \to \operatorname{Spec} k$ admits a proper birational morphism $c : W' \to W$ from an integral $H$-projective $k$-scheme $W'$ that restricts to an isomorphism over a nonempty dense open $U \subseteq W$.
 3. **Boundary-locus stability under iterated birational modifications** (`BlowUps.boundary_locus_properties` at `AlgebraicGeometry.BlowUps.BoundaryLocus:69`): tracks regularity of stalks, emptiness of the boundary interior, and open-isomorphism composition across towers $W'' \xrightarrow{\tau} W' \xrightarrow{c} W$ away from closed indeterminacy loci $S \subsetneq W$.
 
-On the global route map (`MAP.md` Trunk E / Section 3.26--3.27 and `out/map/MAP_6.md`), `T512` is imported directly by two top-level `Results` proof modules in `T021`:
+On the global route map (`out/MAP.md` Trunk E / Section 3.26--3.27 and `out/map/MAP_6.md`), `T512` is imported directly by two top-level `Results` proof modules in `T021`:
 - `Results.AllFields.ProperCorrespondences.EliminationOfIndeterminacy` (which imports `BoundaryLocus`, `ClosedImmersionCharts`, `Generators`, `RatioCharts`, and `StandardCharts` to resolve rational maps/correspondences while staying inside the projective category), and
 - `Results.Clauses.EtaleCohomology.SmoothProper.BlowupSequence` (which imports `AlgebraicGeometry.BlowUps.Main` to dominate smooth proper $k$-varieties by projective blow-up towers, feeding `Results.hasse_weil_smooth_proper` and `Results.weight_monodromy_theorem`).
 
@@ -135,3 +135,5 @@ Let us trace all five steps in order:
 - Alexander Grothendieck and Jean Dieudonne, *Elements de geometrie algebrique. II. Etude globale elementaire de quelques classes de morphismes*, Publications Mathematiques de l'IHES **8** (1961), 5--222 (Theoreme 5.6.1 for Chow's lemma, formalized via `BlowUps.chow` / `BlowUps.cover`, and Section 8.1 / Proposition 8.1.4 on projectivity of blow-ups of projective schemes).
 - Robin Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics, vol. 52, Springer-Verlag, New York, 1977 (Chapter II, Proposition 7.13, Theorem 7.17, and Exercise II.7.14(b) on closed immersions of blow-ups of projective varieties into $\mathbb{P}^N_k$, and Exercise II.4.10 on Chow's lemma).
 - Function-field ratio-chart factorization (`BlowUps.Strong`, `BlowUps.Weak`, `BlowUps.Forms`) and the dominant-pullback saturation criterion `BlowUps.ClosedImmersionCharts.fibre` / `closed_of_charts`: **none found** as standalone published formulations (searched: `function field ratio charts blowup preserves closed immersion into projective space without ample sheaves`; `dominant open cover closed immersion into open subscheme implies global closed immersion proper`).
+
+---

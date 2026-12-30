@@ -16,7 +16,7 @@ Its `309` files divide into six coordinated stages:
 5. **Ultraproduct patching of Witt-truncated ladders (`Patching` `5,018`L, `PatchedLimit` `3,679`L):** Patches stagewise truncated-Witt models at moved Taylor--Wiles points (`Lim.layer`) into `GaloisLifts.HasLadders (Pat.real kappa)` (`ArtinConjecture.AllFields.SphereSpectrum.PatchedLimit.Main:54`).
 6. **Completed-ring Witt towers and Lefschetz congruence (`Tori` `635`L, `Letters` `320`L, `Towers` `342`L, `Join` `75`L):** Upgrades `HasLadders` + `Pa.Imports` to `HasTowers Pa` (`ArtinConjecture.AllFields.SphereSpectrum.Towers:21`) and proves `HasTowers.congruence` (`ArtinConjecture.AllFields.SphereSpectrum.Join:32`).
 
-**Downstream route to the 29 `Results.*` theorems (`MAP.md`):** `T108` imports `T081 AllFields.Complexes` (`74` edges), `T227 AllFields.Chains` (`55`), `T123 AllFields.GammaSpaces` (`22`), `T125 AllFields.PatchedComplexes` (`16`), and `T149 AllFields.BaseChange` (`13`), and is directly imported by `T125` (`PatchedChains.Assembly`) and `T335 AllFields.Assembly`, feeding Exit `EF` (`T011`) and the `23` `Results.*` theorems on the upward Artin-conjecture/functoriality route (`MAP_3.md`).
+**Downstream route to the 29 `Results.*` theorems (`out/MAP.md`):** `T108` imports `T081 AllFields.Complexes` (`74` edges), `T227 AllFields.Chains` (`55`), `T123 AllFields.GammaSpaces` (`22`), `T125 AllFields.PatchedComplexes` (`16`), and `T149 AllFields.BaseChange` (`13`), and is directly imported by `T125` (`PatchedChains.Assembly`) and `T335 AllFields.Assembly`, feeding Exit `EF` (`T011`) and the `23` `Results.*` theorems on the upward Artin-conjecture/functoriality route (`MAP_3.md`).
 
 ## 2. The definitions
 

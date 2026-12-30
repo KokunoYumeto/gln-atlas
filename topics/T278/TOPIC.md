@@ -4,7 +4,7 @@
 
 ## 1. What the topic builds and why
 
-`GaussianModel.SteinbergForms.Variety` (`86` files, `10,186` lines, `1,341` declarations) constructs the abstract biscaled jet-cell and continuous-rank synthetic variety category underlying the entire higher-rank Steinberg-form engine `GaussianModel.SteinbergForms` (`MAP.md`, Trunk B / `GaussianModel` higher-rank Steinberg and reciprocity-cover tower, and `out/map/MAP_2.md`).
+`GaussianModel.SteinbergForms.Variety` (`86` files, `10,186` lines, `1,341` declarations) constructs the abstract biscaled jet-cell and continuous-rank synthetic variety category underlying the entire higher-rank Steinberg-form engine `GaussianModel.SteinbergForms` (`out/MAP.md`, Trunk B / `GaussianModel` higher-rank Steinberg and reciprocity-cover tower, and `out/map/MAP_2.md`).
 
 Whereas `T008` (`GaussianModel.SteinbergRankThree`) builds continuous-rank linear-system geometry over a one-parameter width scale for rank-$3$ Steinberg surfaces, higher-rank Steinberg uniformizations over two-factor $\ell$-adic Drinfeld half-spaces $\Omega^{m+1} \times \Omega^{m+1}$ (`T428` `HalfSpace`, `T318` `Lamination`, `T189` `Deformation`) require **two independent width scales** `Width := Fin 2 -> R` on a $2m$-dimensional locally compact group `DimGroup`. `T278` axiomatizes and develops:
 1. the biscaled Stieltjes jet-order calculus (`Cell G`, `DimGroup.jets`, `Cell.area`, `InGraphs`);

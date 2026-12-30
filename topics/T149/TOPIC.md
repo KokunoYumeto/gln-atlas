@@ -4,7 +4,7 @@
 
 ## 1. What the topic builds and why
 
-`ArtinConjecture.AllFields.BaseChange` (`170` files, `23,214` lines, `2,781` declarations) is the Part II companion to `T081` (`ArtinConjecture.AllFields.Complexes`) inside the soluble-tower / patched-sheet engine of `ArtinConjecture.AllFields` (`MAP.md`, Trunk D / `ArtinConjecture` soluble-base-change and $p$-adic sheet continuation route, and `out/map/MAP_3.md`).
+`ArtinConjecture.AllFields.BaseChange` (`170` files, `23,214` lines, `2,781` declarations) is the Part II companion to `T081` (`ArtinConjecture.AllFields.Complexes`) inside the soluble-tower / patched-sheet engine of `ArtinConjecture.AllFields` (`out/MAP.md`, Trunk D / `ArtinConjecture` soluble-base-change and $p$-adic sheet continuation route, and `out/map/MAP_3.md`).
 
 Whereas `T081` establishes Part I (`Th.ComplexesTheorems`, constructing the functorial sheet ideal `Th.sheet x` and local Hecke polynomials on a fixed field $F \in \mathrm{Fld}(E)$ from a framed `Zeta` package), `T149` proves two things that let sheets and Katz $p$-adic $L$-measures move across degree-$p$ cyclic field steps $F' / F$:
 1. **A Witt-vector Lefschetz fixed-point congruence (`Tr.TraceOperator.congruence`)** (`LefschetzCongruence/Lefschetz/Main:10`, `10,086` lines): for any odd prime $p \ne 2$ and perfect field $\kappa$ of characteristic $p$, whenever $g, t \in \mathrm{Aut}(X)$ satisfy $g^{p^{n+1}} = 1$ and $t$ commutes with all conjugates $g^i t g^{-i}$, the Teichmüller-chain Lefschetz trace satisfies
