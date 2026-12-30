@@ -1266,8 +1266,33 @@ def slugify(text):
 # TSV Formula Helper for Web Cards & LaTeX Tables
 # ---------------------------------------------------------------------------
 
+_PROSE_ACCENT_PAIRS = [
+    (r"\'e", "é"), (r"\'E", "É"), (r"\`e", "è"), (r"\`a", "à"), (r"\'a", "á"),
+    (r"\^e", "ê"), (r"\^o", "ô"), (r"\"o", "ö"), (r"\"u", "ü"), (r"\"a", "ä"),
+    (r"\"A", "Ä"), (r"\'o", "ó"), (r"\'c", "ć"), (r"\'s", "ś"), (r"\aa{}", "å"),
+    (r"\v{C}", "Č"), (r"\v{c}", "č"), (r"\v{s}", "š"), (r"\v{z}", "ž"),
+    (r"\H{o}", "ő"), (r"\H{O}", "Ő"), (r"\l{}", "ł"), (r"\L{}", "Ł"), (r"\ss{}", "ß"),
+]
+
+
+def _normalize_prose_accents_for_web(md_text):
+    """Convert raw LaTeX prose quotes/accents (such as ``...'', \\`a, \\`e) outside $...$ math before Markdown scanning."""
+    parts = re.split(r"(\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$)", md_text)
+    out = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+        else:
+            s = re.sub(r"``([^`\n']+?)''", r'"\1"', part)
+            for src, dst in _PROSE_ACCENT_PAIRS:
+                s = s.replace(src, dst)
+            out.append(s)
+    return "".join(out)
+
+
 def tsv_cell_to_html(s):
     """Convert TSV cell containing \\texttt{...}, \\_, and $...$ math to clean HTML for KaTeX."""
+    s = _normalize_prose_accents_for_web(s)
     # Replace \texttt{...} outside $...$ with <code>...</code>
     parts = re.split(r"(\$[^$]+\$)", s)
     out = []
@@ -2078,7 +2103,7 @@ def html_page_shell(title, body_html, map_entries, rel_root="", active_nav="", e
 
 
 def render_markdown_to_html_body(md_text, map_top_prefixes, topics, valid_mods, by_tail1, by_tail2, rel_root):
-    blocks = parse_markdown_blocks(md_text)
+    blocks = parse_markdown_blocks(_normalize_prose_accents_for_web(md_text))
     toc = []
     html_out = []
     used_ids = set()
@@ -2500,7 +2525,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
                         mod_line, tinfo.get("prefix", ""), t_top, topics, valid_mods, by_tail1, by_tail2, "../"
                     ) if mod_line else ""
                     stmt_cell = tsv_cell_to_html(rr.get("statement_latex", ""))
-                    src_cell = html.escape(rr.get("known_or_new", ""))
+                    src_cell = tsv_cell_to_html(rr.get("known_or_new", ""))
                     r_trs.append(
                         f"<tr>"
                         f"<td><code>{html.escape(rr.get('row_id', ''))}</code></td>"
@@ -2544,6 +2569,16 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
                 f'{tsv_ext}'
                 f"</div>"
             )
+            author_code = (
+                "<code>Claude Opus 5.5 (Anthropic) at effort high</code>"
+                if "Claude Opus 5.5" in md_raw
+                else "<code>Gemini 4 Carbon (Google DeepMind) at high effort</code>"
+            )
+            codex_note = (
+                " AI-produced corrections to the statements of results 7 and 18 by <code>Codex (OpenAI GPT-6.3 Astra, Ultra)</code>."
+                if "Codex" in md_raw
+                else ""
+            )
             reader_body = f"""
   <div class="reader-layout">
     <aside class="toc-sidebar" aria-label="Section navigation">
@@ -2559,7 +2594,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
       {rows_section_html}
       <footer class="site-footer">
 
-        AI-written proof walkthrough and literature discussion by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+        AI-written proof walkthrough and literature discussion by {author_code}.{codex_note}
         Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
       </footer>
     </main>
@@ -2615,7 +2650,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
 
     <footer class="site-footer">
 
-      AI-written proof walkthroughs by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+      AI-written proof walkthroughs by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>, with statement corrections on <code>T021</code> by <code>Codex (OpenAI GPT-6.3 Astra, Ultra)</code>.
       Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
     </footer>
   </main>"""
