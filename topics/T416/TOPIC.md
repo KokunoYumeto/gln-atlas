@@ -52,9 +52,9 @@ We inspect the exact Lean definitions in `LabelledCurves/Defs.lean`, `CanonicalB
 
 ## 3. The main theorems
 
-- **Theorem 3.1 (Pole-number spanning and additive decomposition for $j \ge 2g + 2$ --- `PadicSections.G.ModCC1A.span_of` and `exists_add_of_two_poleNumbers`, `AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.PoleNumbers:67, 100`).**
+- **Theorem 3.1 (Pole-number spanning and additive decomposition for $j \ge 2g + 2$ --- `PadicSections.G.ModCC1A.span_of` and `exists_add_of_two_poleNumbers`, `AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.PoleNumbers:71, 100`).**
   Over an algebraically closed field $k$, for any genus-$g$ function field $F/k$ and place $c$:
-  1. (`span_of`, `:67`): Any sequence $(x_j)_{j \in \mathbb{N}}$ choosing an exact pole-order-$j$ function at $c$ for each pole number $j$ (and $0$ at gaps) spans $L((N - 1) c)$ over $k$ for every $N \in \mathbb{N}$ via $\{x_j : j < N\}$.
+  1. (`span_of`, `:71`): Any sequence $(x_j)_{j \in \mathbb{N}}$ choosing an exact pole-order-$j$ function at $c$ for each pole number $j$ (and $0$ at gaps) spans $L((N - 1) c)$ over $k$ for every $N \in \mathbb{N}$ via $\{x_j : j < N\}$.
   2. (`exists_add_of_two_poleNumbers`, `:100`): Every integer $j \ge 2g + 2$ decomposes as $j = a + (j - a)$ with $1 \le a < j$ such that both $a$ and $j - a$ are pole numbers at $c$.
 
 - **Theorem 3.2 (Ultrapower/ultraproduct convergence of curves with canonical bases --- `PadicSections.G.ModCC7C.limit_curves_canonical_bases`, `AnabelianGeometry.Foundations.ModuliSpaces.LimitsOfCurves.CanonicalBases:11`).**
@@ -72,7 +72,7 @@ We inspect the exact Lean definitions in `LabelledCurves/Defs.lean`, `CanonicalB
 ### 4.1 Pigeonhole proof of Weierstrass pole-number sum decomposition (`PoleNumbers.lean:40`--`139`)
 
 - **Evaluation injectivity (`inj` at `:40`--`65`):** If $f \in L(m S_0)$ vanishes at $n$ distinct places $S_1, \dots, S_n$ with $m + 1 \le n$, then $f \in L\bigl(m S_0 - \sum_{i=1}^n S_i\bigr)$; since $\deg\bigl(m S_0 - \sum_{i=1}^n S_i\bigr) = m - n < 0$, $L(D) = \{0\}$ gives $f = 0$.
-- **Inductive Riemann--Roch spanning (`span_of` at `:67`--`98`):** By induction on $N$: if $f \in L(N c) \setminus L((N-1) c)$, then $N$ is a pole number (`PoleEx c N f`), so $x_N$ also has exact pole order $N$ at $c$; subtracting the leading Laurent scalar multiple $a x_N$ (`lead` at `:91`) drops $f - a x_N$ into $L((N-1) c)$, where the induction hypothesis applies.
+- **Inductive Riemann--Roch spanning (`span_of` at `:71`--`98`):** By induction on $N$: if $f \in L(N c) \setminus L((N-1) c)$, then $N$ is a pole number (`PoleEx c N f`), so $x_N$ also has exact pole order $N$ at $c$; subtracting the leading Laurent scalar multiple $a x_N$ (`lead` at `:91`) drops $f - a x_N$ into $L((N-1) c)$, where the induction hypothesis applies.
 - **Two-pole-number sum for $j \ge 2g + 2$ (`exists_add_of_two_poleNumbers` at `:100`--`139`):** By Riemann--Roch (`PoleNumberCount.card_filter_isPoleNumber` and `isPoleNumber_of_two_mul_genus_le`), every non-pole number (Weierstrass gap) at $c$ lies in $\{0, \dots, 2g\}$ and the gap set $G$ has exact cardinality $|G| = g$ (`hGc` at `:104`). Suppose for contradiction that no $a \in \{1, \dots, j - 1\}$ has both $a$ and $j - a$ pole numbers. Then $\{1, \dots, j - 1\} \subseteq A_1 \cup A_2$, where $A_1 = \{1 \le a < j : a \in G\}$ and $A_2 = \{1 \le a < j : j - a \in G\}$ (`hsub` at `:120`). Since $A_1 \subseteq G$ has $|A_1| \le g$ and $a \mapsto j - a$ injects $A_2$ into $G$ so $|A_2| \le g$ (`hA2` at `:127`), we get $j - 1 \le |A_1| + |A_2| \le 2g$, contradicting $j \ge 2g + 2$!
 
 ### 4.2 Ultrafilter limit of canonical bases (`LimitsOfCurves/CanonicalBases.lean:11`--`83`)

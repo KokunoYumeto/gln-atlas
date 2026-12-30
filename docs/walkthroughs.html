@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Worked Proof Walkthroughs (92 / 700) — constantterm/gln Mathematical Atlas</title>
+  <title>Worked Proof Walkthroughs (97 / 700) — constantterm/gln Mathematical Atlas</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -40,9 +40,9 @@
   <main class="page-wrap">
     <section class="hero-box">
       <h1>Proof walkthroughs</h1>
-      <p>These longer readings cover <strong>92 of 700</strong> topics.
+      <p>These longer readings cover <strong>97 of 700</strong> topics.
       Choose a title for its definitions and statements, or go straight to the proof discussion.
-      The accompanying tables contain 1178 rows of definitions, statements and references.</p>
+      The accompanying tables contain 1214 rows of definitions, statements and references.</p>
       <p><a href="architecture.html">Overview and theorem outlines</a> ·
         <a href="topics.html">All topics</a> ·
         <a href="https://github.com/KokunoYumeto/gln-atlas/tree/main/topics">Latest reading files on GitHub ↗</a></p>
@@ -968,6 +968,24 @@
         <div style="margin-top:0.4rem;">Constructs admissible cyclic division algebras $D/F$ over abelian CM fields (<code>Statement.exists_admissible</code>) and paired invariant-switched algebras $D&#x27;$, proving the cyclic Hasse norm theorem, Fujisaki cocompactness of $(B \otimes \mathbb{A})^1/B^\times$, local reduced-norm surjectivity and commutator closure $SK_1 = 1$, Grunwald--Wang, and Howe--Moore $\mathrm{SL}_n(K)$ mixing</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
       </article>
+      <article class="topic-card" id="T300">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T300.html"><strong>T300 <code>ArtinConjecture.AllFieldsProofs.DeformationComponents</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">5 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">95 files · 8,385 lines · 548 decls</span>
+            · <a href="topics/T300.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T300">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T300/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/AllFieldsProofs/DeformationComponents" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves that geometrically irreducible crystalline local deformation components match Kisin crystalline lifting ring dimensions (<code>comp_dim</code>) and concatenates local crystalline families across component intersections.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Feeds T109 and EveryFieldAutomorphy.LocalPath in T011 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
+      </article>
       <article class="topic-card" id="T306">
         <div class="card-head">
           <div class="card-title">
@@ -985,6 +1003,24 @@
         </div>
         <div style="margin-top:0.4rem;">Extracts canonical Kummer cross-ratio classes in $\widehat{k}$ from cuspidal normalizers of marked profinite punctured-line extensions over a number field $k$, proves Dirichlet-density-one local-to-global coordinate rigidity recovering $0, 1, p_2, \dots, p_{m+1} \in k$, and reduces local abelian-cover line realization to regular weight-$1$ eigenforms.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T312">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T312.html"><strong>T312 <code>AnabelianGeometry.ProPGrothendieckConjecture.Birational</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">19 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">99 files · 7,741 lines · 672 decls</span>
+            · <a href="topics/T312.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T312">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T312/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPGrothendieckConjecture/Birational" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves Pop-style birational anabelian reconstruction in any positive transcendence degree over height-$1$ Galois-or-finite $\mathbb{Q}$- and infinite $\mathbb{Q}_p$-towers ($p \neq 2$) via $\mathbb{Q}_l$-Kummer characters and pro-$l$ valuation frames, together with unique reconstruction of the maximal unramified covering field of Belyi-type and $\overline{\mathbb{Q}}$-modeled hyperbolic curves over arbitrary finite-height $\mathbb{Q}$- and $\mathbb{Q}_p$-towers.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 8/14, Tower 14/21]</span></div>
       </article>
       <article class="topic-card" id="T337">
         <div class="card-head">
@@ -1021,6 +1057,24 @@
         </div>
         <div style="margin-top:0.4rem;">Upgrades virtual Langlands-group characters of Steinberg eigenforms to $n$-dimensional Lie-irreducible unitary representations (<code>Final.trueCovers</code>) and entire GRH on $\operatorname{Re} s &gt; 0$ with Capelli-algebraic Weil--Deligne compatibility (<code>Final.trueClaims</code>) by pinching virtual character rank between the spin lower bound $\ge n$ and the definite upper bound $\le n^2$</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
+      </article>
+      <article class="topic-card" id="T348">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T348.html"><strong>T348 <code>Reciprocity.RegularWeight.RealGroups</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">4 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">9 files · 5,556 lines · 427 decls</span>
+            · <a href="topics/T348.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T348">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T348/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/RegularWeight/RealGroups" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves Kuga&#x27;s Laplacian--Casimir formula and Clozel&#x27;s cohomological infinity-type identification for $\mathrm{GL}_N(\mathbb{C})$ at complex places, together with Siegel affine coordinates and Petersson strip-growth bounds on $\mathrm{U}(r,r)$ tube domains.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20+ <code>Results</code> theorems (9/9 modules in closure, 318 theorems reached)</span></div>
       </article>
       <article class="topic-card" id="T354">
         <div class="card-head">
@@ -1093,6 +1147,24 @@
         </div>
         <div style="margin-top:0.4rem;">Inverts spherical Hecke eigenvalues on Bruhat--Tits sublattices via $q$-binomial Moebius inversion (<code>Standard.sum_heckeValue</code>, <code>Standard.inverts</code>) to prove entireness of twisted division-algebra standard $L$-functions (<code>IsForm.isStandard</code>) and deduces <code>VirtualCovers</code>, <code>LogRiemann</code>, and <code>Claims</code> from <code>Analysis.Geometry</code></div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
+      </article>
+      <article class="topic-card" id="T407">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T407.html"><strong>T407 <code>Reciprocity.RegularWeight.Heights</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">4 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">4 files · 3,355 lines · 340 decls</span>
+            · <a href="topics/T407.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T407">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T407/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/RegularWeight/Heights" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Constructs positive-definite Hermitian symmetric-space cells and multiplicative archimedean heights over CM fields, proving Borel--Serre reduction cells, congruence torsion-freeness for $\mathrm{GL}_N(E)$, and $S$-weak approximation for $\mathrm{U}(r,r)(\mathbb{A}_E^\infty)$.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20+ <code>Results</code> theorems (4/4 modules in closure, 262 theorems reached)</span></div>
       </article>
       <article class="topic-card" id="T410">
         <div class="card-head">
@@ -1345,6 +1417,24 @@
         </div>
         <div style="margin-top:0.4rem;">Proves equivalence between <code>AlgebraicFormsHaveRepresentations</code> and the Mathlib-free <code>InfinitesimalCharacterComparison.Claim</code> by translating real Fréchet Lie derivatives and Capelli infinitesimal characters across abstract <code>IsAdeles</code>/<code>IsComplex</code> models.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20 <code>Results</code> theorems (9/9 modules in closure, 45 theorems reached; imported directly by <code>Reciprocity.AllWeights</code>, <code>NumberFields</code>, and <code>Results</code>)</span></div>
+      </article>
+      <article class="topic-card" id="T520">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T520.html"><strong>T520 <code>ArtinConjecture.AllFields.Selmer</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">4 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">6 files · 670 lines · 43 decls</span>
+            · <a href="topics/T520.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T520">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T520/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/AllFields/Selmer" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves Poitou--Tate global $H^2$-obstruction annihilation from dual Selmer bounds over totally complex fields and invariance/unramifiedness of Selmer cocycles when adding marked deep Taylor--Wiles primes.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Via Exit EF (T076/T052/T149/T011): base_change_induction_strong_artin; galois_to_automorphic; automorphic_to_galois (23/29 upward trace; 18/26 import closure)</span></div>
       </article>
       <article class="topic-card" id="T528">
         <div class="card-head">
