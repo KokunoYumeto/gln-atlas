@@ -23,16 +23,36 @@
       });
     }
 
-    // Render KaTeX formulas
+    // Render KaTeX formulas. A long page is typeset block by block as it comes near the screen,
+    // so that it answers at once; a short page is typeset whole.
     if (window.renderMathInElement) {
-      window.renderMathInElement(document.body, {
+      const KOPT = {
         delimiters: [
           { left: '$$', right: '$$', display: true },
           { left: '$', right: '$', display: false }
         ],
         ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
         throwOnError: false
-      });
+      };
+      const BLOCKS = 'p, li, td, th, h1, h2, h3, h4, h5, h6, dd, dt, blockquote, figcaption, .topic-desc, .card-meta-row';
+      const main = document.querySelector('main') || document.body;
+      const big = (main.textContent || '').length > 300000;
+      if (!big || !('IntersectionObserver' in window)) {
+        window.renderMathInElement(document.body, KOPT);
+      } else {
+        const outside = Array.from(document.body.children).filter(el => el !== main && !el.contains(main));
+        outside.forEach(el => window.renderMathInElement(el, KOPT));
+        const blocks = Array.from(main.querySelectorAll(BLOCKS)).filter(el => !el.parentElement.closest(BLOCKS));
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              obs.unobserve(en.target);
+              window.renderMathInElement(en.target, KOPT);
+            }
+          });
+        }, { rootMargin: '1200px 0px' });
+        blocks.forEach(el => obs.observe(el));
+      }
     }
 
     // TOC sidebar live filter + scroll spy
