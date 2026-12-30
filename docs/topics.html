@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>700-Topic Directory — constantterm/gln Mathematical Atlas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/topics_data.js"></script>
+  <script defer src="assets/topics_page.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span>constantterm/gln Atlas</span>
+        <span class="brand-sub">commit 2e2c0bfdd88e</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="">Overview &amp; 29 Theorems</a>
+<a href="topics.html" class="active">700-Topic Directory</a>
+<a href="architecture.html" class="">Architecture &amp; 29 Routes</a>
+<a href="maps/MAP_1_AnabelianGeometry.html" class="">MAP 1</a>
+<a href="maps/MAP_2_GaussianModel.html" class="">MAP 2</a>
+<a href="maps/MAP_3_ArtinConjecture.html" class="">MAP 3</a>
+<a href="maps/MAP_4_Challenge_Functoriality.html" class="">MAP 4</a>
+<a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html" class="">MAP 5</a>
+<a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html" class="">MAP 6</a>
+        <a class="btn-header btn-pdf" href="https://github.com/KokunoYumeto/gln-atlas/raw/main/constantterm-gln-atlas.pdf">PDF Edition</a>
+        <a class="btn-header" href="https://github.com/KokunoYumeto/gln-atlas" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="theme-toggle" class="btn-header btn-theme" type="button">Dark theme</button>
+      </nav>
+    </div>
+  </header>
+  
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h1>700-Topic Search &amp; Filter Directory</h1>
+      <p style="margin:0.4rem 0 0;">
+        Search across all <strong>700</strong> size-bounded topics (<code>T001</code>–<code>T700</code>) of
+        <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474" target="_blank" rel="noopener"><code>constantterm/gln</code></a>
+        by topic ID, module prefix, Lean declaration name, or mathematical keyword.
+        Currently <strong>700 / 700</strong> topics (<strong>100.0%</strong> of indexed lines) carry complete definition and proof-route writeups.
+      </p>
+    </section>
+
+    <div class="controls-bar" role="search">
+      <input id="f-search" type="search" placeholder="Search T001..T700, module prefix, Lean declaration, or math keyword...">
+      <select id="f-prefix" aria-label="Filter by top-level prefix">
+        <option value="">All 16 prefixes (700)</option>
+        <option value="AnabelianGeometry">AnabelianGeometry (292 topics)</option>
+<option value="GaussianModel">GaussianModel (83 topics)</option>
+<option value="ArtinConjecture">ArtinConjecture (103 topics)</option>
+<option value="Functoriality">Functoriality (44 topics)</option>
+<option value="Reciprocity">Reciprocity (34 topics)</option>
+<option value="AlgebraicGeometry">AlgebraicGeometry (25 topics)</option>
+<option value="AbcConjecture">AbcConjecture (4 topics)</option>
+<option value="AutomorphicForms">AutomorphicForms (107 topics)</option>
+<option value="AbelianVarieties">AbelianVarieties (1 topics)</option>
+<option value="Results">Results (1 topics)</option>
+<option value="Motives">Motives (1 topics)</option>
+<option value="ZilberPink">ZilberPink (1 topics)</option>
+<option value="ForMathlib">ForMathlib (1 topics)</option>
+<option value="PCurvature">PCurvature (1 topics)</option>
+<option value="Challenge">Challenge (1 topics)</option>
+<option value="PadicHodgeTheory">PadicHodgeTheory (1 topics)</option>
+      </select>
+      <select id="f-status" aria-label="Filter by status">
+        <option value="">All statuses (700)</option>
+        <option value="mapped">Mapped (700)</option>
+        <option value="wip">In progress (0)</option>
+      </select>
+      <select id="f-prio" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="1">Priority 1 (Apex / Main)</option>
+        <option value="2">Priority 2 (Major Route)</option>
+        <option value="3">Priority 3 (Supporting)</option>
+        <option value="4">Priority 4 (Statement / Bridge)</option>
+      </select>
+      <select id="f-result" aria-label="Filter by Results theorem fed">
+        <option value="">All 29 Results.* theorems</option>
+        <option value="words">#01 Results.words</option>
+<option value="cusp_forms_are_covers">#02 Results.cusp_forms_are_covers</option>
+<option value="ramanujan_selberg">#03 Results.ramanujan_selberg</option>
+<option value="riemann_hypothesis_standard_and_pairs">#04 Results.riemann_hypothesis_standard_and_pairs</option>
+<option value="base_change_induction_strong_artin">#05 Results.base_change_induction_strong_artin</option>
+<option value="purity_and_riemann_hypothesis">#06 Results.purity_and_riemann_hypothesis</option>
+<option value="eigenvalue_one_quarter_implies_artin">#07 Results.eigenvalue_one_quarter_implies_artin</option>
+<option value="cusp_forms_equiv_irreducible_representations">#08 Results.cusp_forms_equiv_irreducible_representations</option>
+<option value="functoriality_all_representations">#09 Results.functoriality_all_representations</option>
+<option value="galois_to_automorphic">#10 Results.galois_to_automorphic</option>
+<option value="riemann_hypothesis_automorphic_and_sato_tate">#11 Results.riemann_hypothesis_automorphic_and_sato_tate</option>
+<option value="automorphic_to_galois">#12 Results.automorphic_to_galois</option>
+<option value="arithmetic_representations_de_rham">#13 Results.arithmetic_representations_de_rham</option>
+<option value="weight_monodromy_theorem">#14 Results.weight_monodromy_theorem</option>
+<option value="artin_type_implies_artin">#15 Results.artin_type_implies_artin</option>
+<option value="weights_zero_one_iff_abelian_varieties">#16 Results.weights_zero_one_iff_abelian_varieties</option>
+<option value="hasse_weil_smooth_proper">#17 Results.hasse_weil_smooth_proper</option>
+<option value="section_conjecture_theorem">#18 Results.section_conjecture_theorem</option>
+<option value="p_curvature_theorem">#19 Results.p_curvature_theorem</option>
+<option value="ramanujan">#20 Results.ramanujan</option>
+<option value="riemannForMotives">#21 Results.riemannForMotives</option>
+<option value="automorphyOfMotives">#22 Results.automorphyOfMotives</option>
+<option value="grandRiemann">#23 Results.grandRiemann</option>
+<option value="eigenvalueOneQuarter">#24 Results.eigenvalueOneQuarter</option>
+<option value="points_are_zeros_definition">#25 Results.points_are_zeros_definition</option>
+<option value="shtukas_definition">#26 Results.shtukas_definition</option>
+<option value="periodRings">#27 Results.periodRings</option>
+<option value="arthurForm">#28 Results.arthurForm</option>
+<option value="genericTempered">#29 Results.genericTempered</option>
+      </select>
+    </div>
+
+    <div id="dir-summary" class="hero-meta" style="margin-bottom:0.85rem;font-weight:600;"></div>
+    <div id="dir-list" class="results-grid" data-upstream-tree="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474"></div>
+
+    <footer class="site-footer">
+      Generated.
+      Dedicated to the public domain under <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/LICENSE">CC0 1.0</a>.
+    </footer>
+  </main>
+
+</body>
+</html>

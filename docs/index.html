@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview &amp; 29 Theorems — constantterm/gln Mathematical Atlas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span>constantterm/gln Atlas</span>
+        <span class="brand-sub">commit 2e2c0bfdd88e</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Overview &amp; 29 Theorems</a>
+<a href="topics.html" class="">700-Topic Directory</a>
+<a href="architecture.html" class="">Architecture &amp; 29 Routes</a>
+<a href="maps/MAP_1_AnabelianGeometry.html" class="">MAP 1</a>
+<a href="maps/MAP_2_GaussianModel.html" class="">MAP 2</a>
+<a href="maps/MAP_3_ArtinConjecture.html" class="">MAP 3</a>
+<a href="maps/MAP_4_Challenge_Functoriality.html" class="">MAP 4</a>
+<a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html" class="">MAP 5</a>
+<a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html" class="">MAP 6</a>
+        <a class="btn-header btn-pdf" href="https://github.com/KokunoYumeto/gln-atlas/raw/main/constantterm-gln-atlas.pdf">PDF Edition</a>
+        <a class="btn-header" href="https://github.com/KokunoYumeto/gln-atlas" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="theme-toggle" class="btn-header btn-theme" type="button">Dark theme</button>
+      </nav>
+    </div>
+  </header>
+  
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h1>Mathematical Topic Atlas of <code>constantterm/gln</code></h1>
+      <p style="margin:0.5rem 0 0.9rem;">
+        Structured topic map, classical definition comparisons, main theorem statements in prose and LaTeX, and cross-folder proof routes for the
+        18.16M-line Lean 4 repository <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474" target="_blank" rel="noopener"><code>constantterm/gln</code></a>
+        (commit <code>2e2c0bfdd88e</code>, Lean v4.34.1, Mathlib v4.34.1; independent kernel-verification page by Andrew V. Sutherland at
+        <a href="https://math.mit.edu/~drew/gln/" target="_blank" rel="noopener"><code>math.mit.edu/~drew/gln/</code></a>).
+      </p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">700 / 700</div>
+          <div class="metric-lbl">Topics mapped (16 of 16 prefixes complete)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">18,331,644</div>
+          <div class="metric-lbl">Indexed lines mapped (100.0% of 18,331,644)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1,563,715</div>
+          <div class="metric-lbl">Declarations covered (of 1,563,715)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">29 / 29</div>
+          <div class="metric-lbl"><code>Results.*</code> target routes (<a href="architecture.html">routes →</a> · <a href="#theorems-navigator">cards ↓</a>)</div>
+        </div>
+      </div>
+      <p class="hero-meta" style="margin:0.4rem 0 0;">
+        <strong>Scope &amp; boundary:</strong> This project reads the Lean source files strictly as text and articulates what the library's declarations define
+        (flagging where a Lean definition differs from or restricts classical terminology) and how its proofs and reductions are organized assuming kernel validity.
+        It does not perform an independent Lean kernel check itself.
+        <strong>Coverage &amp; Phase 2 status:</strong> All <code>700 / 700</code> topics across all <code>16</code> top-level prefixes (<code>18,331,644</code> indexed lines, <code>100.0%</code>) and end-to-end proof routes for all <code>29</code> <code>Results.*</code> challenge theorems (<a href="architecture.html"><code>MAP.md</code></a>) are mapped; Phase 2 step-by-step per-topic proof walkthroughs are in progress.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Published Topic Map Readers &amp; Book Edition</h2>
+      <p>
+        Every <code>Module.Path:line</code> badge inside the reader pages links directly to the corresponding Lean file and line in
+        <code>constantterm/gln</code> at commit <code>2e2c0bfdd88e</code>. For a linear printable book containing the global architecture, all 29 proof routes, all six topic-map chapters (<code>700 / 700</code> topics), and the 700-topic directory,
+        download <a href="https://github.com/KokunoYumeto/gln-atlas/raw/main/constantterm-gln-atlas.pdf"><strong><code>constantterm-gln-atlas.pdf</code></strong></a>
+        (editable LaTeX source in <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/tex/constantterm-gln-atlas.tex" target="_blank" rel="noopener"><code>tex/constantterm-gln-atlas.tex</code></a>).
+        For <a href="#Results.section_conjecture_theorem">result 18</a>, read the <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/index/sections.md">section guide</a> alongside the print edition. The 57 references in the proof serve 55 clauses. The Ihara argument uses T074. In the spectral decomposition and multiplicity-one statements the weight grows with the pro-<em>p</em> group fixed.
+        Start with <a href="architecture.html"><strong><code>MAP.md</code> (Architecture &amp; 29 Routes)</strong></a>,
+        <a href="maps/MAP_4_Challenge_Functoriality.html#T110"><strong><code>T110 Challenge</code></strong></a>, and
+        <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021"><strong><code>T021 Results</code></strong></a> for an immediate audit of the 29 target statements and top-level proofs.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reader Page</th>
+              <th>Top-Level Prefixes</th>
+              <th class="num">Topics</th>
+              <th class="num">Files</th>
+              <th class="num">Indexed Lines</th>
+              <th class="num">Declarations</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="architecture.html"><strong>Architecture &amp; All 29 <code>Results.*</code> Proof Routes (<code>MAP.md</code>)</strong></a></td><td>All 16 prefixes (70-edge dependency graph &amp; §3.1–§3.29 routes)</td><td class="num">700</td><td class="num">129,497</td><td class="num">18,331,644</td><td class="num">1,563,715</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/MAP.md" target="_blank" rel="noopener">MD ↗</a> · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/TOPICS.tsv" target="_blank" rel="noopener">TOPICS.tsv ↗</a></td></tr><tr><td><a href="maps/MAP_1_AnabelianGeometry.html"><strong>MAP 1: AnabelianGeometry</strong></a></td><td><code>AnabelianGeometry</code></td><td class="num">292</td><td class="num">42,847</td><td class="num">4,246,609</td><td class="num">277,234</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_1_AnabelianGeometry.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr><tr><td><a href="maps/MAP_2_GaussianModel.html"><strong>MAP 2: GaussianModel</strong></a></td><td><code>GaussianModel</code></td><td class="num">83</td><td class="num">26,908</td><td class="num">3,461,337</td><td class="num">394,428</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_2_GaussianModel.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr><tr><td><a href="maps/MAP_3_ArtinConjecture.html"><strong>MAP 3: ArtinConjecture</strong></a></td><td><code>ArtinConjecture</code></td><td class="num">103</td><td class="num">24,666</td><td class="num">2,819,112</td><td class="num">242,040</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_3_ArtinConjecture.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr><tr><td><a href="maps/MAP_4_Challenge_Functoriality.html"><strong>MAP 4: Challenge / Functoriality</strong></a></td><td><code>Challenge</code>, <code>Functoriality</code></td><td class="num">45</td><td class="num">6,319</td><td class="num">2,592,580</td><td class="num">226,599</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_4_Challenge_Functoriality.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr><tr><td><a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html"><strong>MAP 5: AutomorphicForms / PCurvature / Reciprocity / ZilberPink</strong></a></td><td><code>AutomorphicForms</code>, <code>PCurvature</code>, <code>Reciprocity</code>, <code>ZilberPink</code></td><td class="num">143</td><td class="num">14,453</td><td class="num">2,599,189</td><td class="num">219,035</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr><tr><td><a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html"><strong>MAP 6: Results / Motives / AlgebraicGeometry / Abc</strong></a></td><td><code>AbcConjecture</code>, <code>AbelianVarieties</code>, <code>AlgebraicGeometry</code>, <code>ForMathlib</code>, <code>Motives</code>, <code>PadicHodgeTheory</code>, <code>Results</code></td><td class="num">34</td><td class="num">14,304</td><td class="num">2,612,817</td><td class="num">204,379</td><td><a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.tsv" target="_blank" rel="noopener">TSV ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="theorems-navigator">
+      <h2>2. Navigator for the 29 <code>Results.*</code> Challenge Theorems</h2>
+      <p>
+        Each card compares the standalone target specification in <code>Challenge.lean</code> (37,779 lines on top of Mathlib, checked across 3,858 obligations by <code>comparator.json</code>)
+        with its proof entrypoint in <code>Results/Main.lean</code>, <code>Results/Definitions.lean</code>, or <code>Results/Beyond.lean</code>, and links to the mapped topics on its proof route.
+      </p>
+      <div style="margin: 0.75rem 0;">
+        <input id="results-search" type="search" placeholder="Filter the 29 Results.* theorems by name, mathematical object, or declaration..." style="width:100%;max-width:520px;padding:0.48rem 0.7rem;border:1px solid var(--border);border-radius:5px;background:var(--bg-card);color:var(--fg);">
+      </div>
+      <div class="cat-tabs"><button class="cat-tab active" data-cat="ALL" type="button">All 29 Theorems</button>
+<button class="cat-tab" data-cat="Automorphic &amp; Langlands Functoriality" type="button">Automorphic &amp; Langlands Functoriality</button>
+<button class="cat-tab" data-cat="L-Functions &amp; Grand Riemann Hypothesis" type="button">L-Functions &amp; Grand Riemann Hypothesis</button>
+<button class="cat-tab" data-cat="Galois, Motives &amp; p-Adic Hodge Theory" type="button">Galois, Motives &amp; p-Adic Hodge Theory</button>
+<button class="cat-tab" data-cat="Anabelian Geometry &amp; Differential Equations" type="button">Anabelian Geometry &amp; Differential Equations</button>
+<button class="cat-tab" data-cat="Composite Alias Theorems" type="button">Composite Alias Theorems</button>
+<button class="cat-tab" data-cat="Framework Non-Vacuity Validations" type="button">Framework Non-Vacuity Validations</button>
+<button class="cat-tab" data-cat="Split Reductive Groups" type="button">Split Reductive Groups</button></div>
+      <div class="results-grid">
+        
+      <article class="result-card" id="Results.words" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#01</span>
+            <code>Results.words</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.words"><strong>Proof route (§3.1) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621" target="_blank" rel="noopener"><code>Challenge:37621</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L111" target="_blank" rel="noopener"><code>Results.Main:111</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=words">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Foundational dictionary and compatibilities: existence of local Langlands data ($\mathrm{LLC}$), completed $L$-function data, Flath tensor-product decomposition, agreement of local constants with Deligne's, comparison of Fontaine period rings, multiplicity one, and Frobenius elements at every place.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.models</code>, <code>MainClauses.ArithmeticGeometry.FlathDecomposition.result</code>, <code>ReciprocityAllWeights.MainTheorems₅.rings</code>, <code>ArtinSatoTate.sanFrob</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T035" title="Functoriality.Statements">T035</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T113" title="PadicHodgeTheory">T113</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T631" title="AutomorphicForms.GeneralLinear.SelbergClass">T631</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T673" title="AutomorphicForms.GeneralLinear.TraceMeans">T673</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T682" title="AutomorphicForms.GeneralLinear.TemperedProducts">T682</a></div>
+      </article>
+      <article class="result-card" id="Results.cusp_forms_are_covers" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#02</span>
+            <code>Results.cusp_forms_are_covers</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.cusp_forms_are_covers"><strong>Proof route (§3.2) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37627" target="_blank" rel="noopener"><code>Challenge:37627</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L122" target="_blank" rel="noopener"><code>Results.Main:122</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=cusp_forms_are_covers">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Every cuspidal eigenform $f$ of rank $n \ge 1$ over every number field $K$ is realized as an irreducible $n$-dimensional unitary representation of every absolute Gaussian cover group matching Satake parameters almost everywhere ($\mathrm{FormsAsCovers.Statement.IsCover}\;f$), with place-by-place cover compatibility.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>GeneralLinearForms.MainTheorems₃.partial_all_number_fields_of_transfers</code>, <code>Collection.Top.transfers</code>, <code>FormsAsCovers.Summit.Main.every_form</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T041" title="GaussianModel.FormsAsCovers.MainTheorem.FarBound">T041</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T045" title="GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem">T045</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T073" title="GaussianModel.FormsAsCovers.ShtukaSquare">T073</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T643" title="GaussianModel.FormsAsCovers.Statement">T643</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T020" title="AutomorphicForms.GeneralLinear.NumberFields">T020</a></div>
+      </article>
+      <article class="result-card" id="Results.ramanujan_selberg" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#03</span>
+            <code>Results.ramanujan_selberg</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.ramanujan_selberg"><strong>Proof route (§3.3) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630" target="_blank" rel="noopener"><code>Challenge:37630</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L127" target="_blank" rel="noopener"><code>Results.Main:127</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=ramanujan_selberg">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Generalized Ramanujan--Petersson and archimedean Selberg conjecture in every rank $n \ge 1$ over every number field $F$ ($\mathrm{Model.Ramanujan}$: local temperedness at all finite and archimedean places, $|z|=1$ for all unramified Satake roots), together with the Laplace eigenvalue bound $\lambda_1 \ge \tfrac{1}{4}$ for classical weight-$0$ Maass cusp forms on $\Gamma_0(N)$.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.models</code>, <code>MainClauses.ArithmeticGeometry.Eigen.result</code>, <code>MainClauses.ArithmeticGeometry.Infinity.result</code>, <code>MainClauses.ArithmeticGeometry.Congruence.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T034" title="GaussianModel.Ramanujan">T034</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T001" title="Functoriality.SmallRank.AutomorphicForms">T001</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T097" title="Functoriality.SmallRank.Assembly">T097</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T004" title="AutomorphicForms.GeneralLinear.Proofs">T004</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T049" title="GaussianModel.ArthurParameters">T049</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T360" title="AutomorphicForms.GeneralLinear.EveryPlace">T360</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T510" title="AutomorphicForms.GeneralLinear.Background">T510</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T542" title="AutomorphicForms.GeneralLinear.AllFields">T542</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T558" title="AutomorphicForms.GeneralLinear.ClassicalMaassForms">T558</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T573" title="AutomorphicForms.GeneralLinear.TemperedEverywhere">T573</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T577" title="AutomorphicForms.GeneralLinear.ClassicalHecke">T577</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T593" title="AutomorphicForms.GeneralLinear.LaplaceEigenvalues">T593</a> <a href="topics.html?result=ramanujan_selberg">(+2 more)</a></div>
+      </article>
+      <article class="result-card" id="Results.riemann_hypothesis_standard_and_pairs" data-cat="L-Functions &amp; Grand Riemann Hypothesis">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#04</span>
+            <code>Results.riemann_hypothesis_standard_and_pairs</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">L-Functions &amp; Grand Riemann Hypothesis</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.riemann_hypothesis_standard_and_pairs"><strong>Proof route (§3.4) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634" target="_blank" rel="noopener"><code>Challenge:37634</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L132" target="_blank" rel="noopener"><code>Results.Main:132</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=riemann_hypothesis_standard_and_pairs">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Grand Riemann Hypothesis ($\operatorname{Re}(s) = \tfrac{1}{2}$ for all nontrivial zeros, entire order $\le 1$ after clearing known poles at $s \in \{i\tau, 1+i\tau\}$) for completed standard $\mathrm{GL}_n$ and Rankin--Selberg $\mathrm{GL}_n \times \mathrm{GL}_{n'}$ $L$-functions (unitary and non-unitary pairs) over every number field $F$, plus Mathlib's $\mathrm{\_root\_.RiemannHypothesis}$ for $\zeta(s)$.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.grand_riemann_hypothesis_holds</code>, <code>SectionsAndComplements.Close.NonUnitaryPairs.top</code>, <code>MainClauses.ArithmeticGeometry.pairs</code>, <code>GaussianFoundations.Main.riemann</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T004" title="AutomorphicForms.GeneralLinear.Proofs">T004</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T035" title="Functoriality.Statements">T035</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a></div>
+      </article>
+      <article class="result-card" id="Results.base_change_induction_strong_artin" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#05</span>
+            <code>Results.base_change_induction_strong_artin</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.base_change_induction_strong_artin"><strong>Proof route (§3.5) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37639" target="_blank" rel="noopener"><code>Challenge:37639</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L139" target="_blank" rel="noopener"><code>Results.Main:139</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=base_change_induction_strong_artin">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Automorphic base change and automorphic induction for $\mathrm{GL}_n$ along every finite extension $K/F$ of number fields (without solvability restrictions), strong Artin conjecture with GRH and image characterization ($\mathrm{Model.StrongArtin}$), cyclic descent, and Clifford theory for $L$-group representations.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.transfers_holds</code>, <code>MainClauses.ArithmeticGeometry.descents</code>, <code>ArtinAllFields.EF.heads</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T016" title="ArtinConjecture.SolubleLayers.LinearMethod">T016</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T488" title="Functoriality.AllFields">T488</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T513" title="Functoriality.ClassesOfFields">T513</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T108" title="ArtinConjecture.AllFields.SphereSpectrum">T108</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T123" title="ArtinConjecture.AllFields.GammaSpaces">T123</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T125" title="ArtinConjecture.AllFields.PatchedComplexes">T125</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T453" title="ArtinConjecture.AllFields.IwahoriLevel">T453</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T520" title="ArtinConjecture.AllFields.Selmer">T520</a></div>
+      </article>
+      <article class="result-card" id="Results.purity_and_riemann_hypothesis" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#06</span>
+            <code>Results.purity_and_riemann_hypothesis</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.purity_and_riemann_hypothesis"><strong>Proof route (§3.6) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37643" target="_blank" rel="noopener"><code>Challenge:37643</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L146" target="_blank" rel="noopener"><code>Results.Main:146</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=purity_and_riemann_hypothesis">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Weight decomposition, entire order-$1$ completion, functional equation $\xi(s) = \eta\overline{\xi(w+1-\bar s)}$, and Riemann Hypothesis ($\operatorname{Re}(s) = \tfrac{w+1}{2}$) for $\ell$-adic Galois representations with $\mathbb{Z}$-integral Frobenius characteristic polynomials ($\mathrm{IntegralRep.Main}$), including true ramified inertia-invariant Euler factors at all primes $\mathfrak{p} \nmid \ell$ ($\mathrm{HasseWeilWithTrueFactors}$).</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.IntegralRep.main</code>, <code>FontaineMazurTheory.hasseWeilTrue</code>, <code>MainClauses.ArithmeticGeometry.Purity.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T025" title="Motives">T025</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a></div>
+      </article>
+      <article class="result-card" id="Results.eigenvalue_one_quarter_implies_artin" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#07</span>
+            <code>Results.eigenvalue_one_quarter_implies_artin</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.eigenvalue_one_quarter_implies_artin"><strong>Proof route (§3.7) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647" target="_blank" rel="noopener"><code>Challenge:37647</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L152" target="_blank" rel="noopener"><code>Results.Main:152</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=eigenvalue_one_quarter_implies_artin">Feeding topics →</a>
+          </div>
+        </div>
+        <div>For a nonzero classical Maass cusp form of weight zero on $\Gamma_0(N)$ with Laplace eigenvalue $1/4$ and simultaneous Hecke eigenvalues $a_n$, every $a_n$ with $n>0$ is algebraic over $\mathbb{Q}$. The theorem also contains a rank-two converse and an Artin representation criterion. Under the exponent hypothesis in the latter, one irreducible two-dimensional representation with finite image matches the prescribed polynomials at all finite places away from the level.</div><div class="card-meta-row"><strong>Definitions in Challenge.lean</strong> <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L24885-L24898">Maass forms and Hecke eigenvalues</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L18001-L18006">Exponent condition</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L18033-L18035">Artin polynomials away from the level</a></div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.MaassFormsAdelic.more</code>, <code>MainClauses.ArithmeticGeometry.MaassFormsAdelic.result</code>, <code>FiniteCoverTheory.Main.artin_at_every_prime</code>, <code>MainClauses.ArithmeticGeometry.Congruence.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T047" title="GaussianModel.MaassForms">T047</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T001" title="Functoriality.SmallRank.AutomorphicForms">T001</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T282" title="AutomorphicForms.EigenvalueOneQuarter">T282</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T558" title="AutomorphicForms.GeneralLinear.ClassicalMaassForms">T558</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T672" title="AutomorphicForms.GeneralLinear.TemperedSphericalParameters">T672</a></div>
+      </article>
+      <article class="result-card" id="Results.cusp_forms_equiv_irreducible_representations" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#08</span>
+            <code>Results.cusp_forms_equiv_irreducible_representations</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.cusp_forms_equiv_irreducible_representations"><strong>Proof route (§3.8) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37650" target="_blank" rel="noopener"><code>Challenge:37650</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L157" target="_blank" rel="noopener"><code>Results.Main:157</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=cusp_forms_equiv_irreducible_representations">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Existence, uniqueness up to Frobenius-preserving isogeny, and Borel--Jacquet / Weil--Deligne compatibility of the global Langlands group over every number field $K$, inducing a bijection between cuspidal automorphic representations of $\mathrm{GL}_n(\mathbb{A}_K)$ and irreducible $n$-dimensional representations of the Langlands group.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>GeneralLinearForms.MainTheorems₃.all_number_fields_of_transfers</code>, <code>GeneralLinearForms.MainStatements₂.theorem_and_complements_of_transfers</code>, <code>ModelCorollaries.Statement.notEmpty</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T035" title="Functoriality.Statements">T035</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T097" title="Functoriality.SmallRank.Assembly">T097</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T020" title="AutomorphicForms.GeneralLinear.NumberFields">T020</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T325" title="AutomorphicForms.GeneralLinear.Assembly">T325</a></div>
+      </article>
+      <article class="result-card" id="Results.functoriality_all_representations" data-cat="Automorphic &amp; Langlands Functoriality">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#09</span>
+            <code>Results.functoriality_all_representations</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Automorphic &amp; Langlands Functoriality</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.functoriality_all_representations"><strong>Proof route (§3.9) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37658" target="_blank" rel="noopener"><code>Challenge:37658</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L170" target="_blank" rel="noopener"><code>Results.Main:170</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=functoriality_all_representations">Feeding topics →</a>
+          </div>
+        </div>
+        <div>General Langlands functoriality ($\mathrm{LawsOfLifts}$, $\mathrm{FunctorialLifts}$, Weil-form lifts, $\ell$-adic lifts, and block lifts) along arbitrary continuous $L$-homomorphisms of $L$-groups over number fields.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>SectionsAndComplements.Close.LawsOfLifts.result</code>, <code>MainClauses.ArithmeticGeometry.lGroups</code>, <code>SectionsAndComplements.Close.FunctorialLifts.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T178" title="Functoriality.TensorProducts">T178</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T251" title="Functoriality.AdmissibleClasses">T251</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T488" title="Functoriality.AllFields">T488</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T513" title="Functoriality.ClassesOfFields">T513</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T017" title="Functoriality.SmallRank.TraceFormula">T017</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T108" title="ArtinConjecture.AllFields.SphereSpectrum">T108</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T123" title="ArtinConjecture.AllFields.GammaSpaces">T123</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T125" title="ArtinConjecture.AllFields.PatchedComplexes">T125</a></div>
+      </article>
+      <article class="result-card" id="Results.galois_to_automorphic" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#10</span>
+            <code>Results.galois_to_automorphic</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.galois_to_automorphic"><strong>Proof route (§3.10) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37661" target="_blank" rel="noopener"><code>Challenge:37661</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L174" target="_blank" rel="noopener"><code>Results.Main:174</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=galois_to_automorphic">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Fontaine--Mazur--Langlands Galois-to-automorphic reciprocity over every number field $F$: every geometric (almost everywhere unramified, de Rham above $\ell$) $\ell$-adic representation $\rho : \mathrm{Gal}(\overline{F}/F) \to \mathrm{GL}_r(\overline{\mathbb{Q}}_\ell)$ corresponds to a unique algebraic isobaric automorphic representation with local--global compatibility at all places and pure irreducible constituents.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.Field.result</code>, <code>MainClauses.ArithmeticGeometry.Place.result</code>, <code>SectionsAndComplements.Close.Gs.automorphy</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T015" title="Reciprocity.RegularWeight.GaloisRepresentations">T015</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T225" title="Reciprocity.RegularWeight.Assembly">T225</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T038" title="Functoriality.SmallRank.PadicGroups">T038</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T108" title="ArtinConjecture.AllFields.SphereSpectrum">T108</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T123" title="ArtinConjecture.AllFields.GammaSpaces">T123</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T125" title="ArtinConjecture.AllFields.PatchedComplexes">T125</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T135" title="Reciprocity.RegularWeight.PadicGroups">T135</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T453" title="ArtinConjecture.AllFields.IwahoriLevel">T453</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T510" title="AutomorphicForms.GeneralLinear.Background">T510</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T520" title="ArtinConjecture.AllFields.Selmer">T520</a></div>
+      </article>
+      <article class="result-card" id="Results.riemann_hypothesis_automorphic_and_sato_tate" data-cat="L-Functions &amp; Grand Riemann Hypothesis">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#11</span>
+            <code>Results.riemann_hypothesis_automorphic_and_sato_tate</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">L-Functions &amp; Grand Riemann Hypothesis</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.riemann_hypothesis_automorphic_and_sato_tate"><strong>Proof route (§3.11) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664" target="_blank" rel="noopener"><code>Challenge:37664</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L178" target="_blank" rel="noopener"><code>Results.Main:178</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=riemann_hypothesis_automorphic_and_sato_tate">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Grand Riemann Hypothesis for all functorial Langlands $L$-functions $L(s, r \circ \pi)$ and Weil-form lifts over every number field $F$, together with generalized Sato--Tate equidistribution in compact Sato--Tate subgroups of $\mathrm{U}(r)$ for all geometric Galois and algebraic isobaric automorphic representations.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.grand_riemann_langlands_lFunctions_holds</code>, <code>SectionsAndComplements.Close.Gb.satoTate</code>, <code>MainClauses.ArithmeticGeometry.Joint.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T025" title="Motives">T025</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T488" title="Functoriality.AllFields">T488</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T564" title="AbcConjecture.SerreUniformity">T564</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T510" title="AutomorphicForms.GeneralLinear.Background">T510</a></div>
+      </article>
+      <article class="result-card" id="Results.automorphic_to_galois" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#12</span>
+            <code>Results.automorphic_to_galois</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.automorphic_to_galois"><strong>Proof route (§3.12) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37672" target="_blank" rel="noopener"><code>Challenge:37672</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L190" target="_blank" rel="noopener"><code>Results.Main:190</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=automorphic_to_galois">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Automorphic-to-Galois reciprocity in all weights (regular and irregular) over every number field $F$: attachment of compatible $\ell$-adic Galois representations $\rho_{\pi,\iota}$ to algebraic isobaric automorphic representations of $\mathrm{GL}_r(\mathbb{A}_F)$, with unramified, semistable, and crystalline local--global compatibility away from and above $\ell$.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.modelsAdic</code>, <code>Collection.Top.reciprocity</code>, <code>Collection.Top.semistablePlaces</code>, <code>Collection.Top.conjugates</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T225" title="Reciprocity.RegularWeight.Assembly">T225</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T015" title="Reciprocity.RegularWeight.GaloisRepresentations">T015</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T027" title="Reciprocity.RegularWeight.PadicHodgeTheory">T027</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T097" title="Functoriality.SmallRank.Assembly">T097</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T038" title="Functoriality.SmallRank.PadicGroups">T038</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T108" title="ArtinConjecture.AllFields.SphereSpectrum">T108</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T123" title="ArtinConjecture.AllFields.GammaSpaces">T123</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T125" title="ArtinConjecture.AllFields.PatchedComplexes">T125</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T135" title="Reciprocity.RegularWeight.PadicGroups">T135</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T453" title="ArtinConjecture.AllFields.IwahoriLevel">T453</a> <a href="topics.html?result=automorphic_to_galois">(+2 more)</a></div>
+      </article>
+      <article class="result-card" id="Results.arithmetic_representations_de_rham" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#13</span>
+            <code>Results.arithmetic_representations_de_rham</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.arithmetic_representations_de_rham"><strong>Proof route (§3.13) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37677" target="_blank" rel="noopener"><code>Challenge:37677</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L198" target="_blank" rel="noopener"><code>Results.Main:198</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=arithmetic_representations_de_rham">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Pure-semisimple converse to Fontaine--Mazur ($\mathrm{GlobalDeRham.ArithmeticRepresentationsAreDeRham}$): every continuous, semisimple, finitely ramified $\overline{\mathbb{Q}}_\ell$-representation of $\mathrm{Gal}(\overline{F}/F)$ whose Frobenius characteristic polynomials outside $S$ have $\mathbb{Z}$-integral coefficients and pure weight-$w$ Weil-number roots is de Rham at all places above $\ell$.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>GlobalDeRham.arithmeticRepresentationsAreDeRham</code>, <code>MainClauses.ArithmeticGeometry.WeightMonodromyEveryPrime.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T113" title="PadicHodgeTheory">T113</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T027" title="Reciprocity.RegularWeight.PadicHodgeTheory">T027</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a></div>
+      </article>
+      <article class="result-card" id="Results.weight_monodromy_theorem" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#14</span>
+            <code>Results.weight_monodromy_theorem</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.weight_monodromy_theorem"><strong>Proof route (§3.14) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37681" target="_blank" rel="noopener"><code>Challenge:37681</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L203" target="_blank" rel="noopener"><code>Results.Main:203</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=weight_monodromy_theorem">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Deligne's weight--monodromy theorem ($\ell \ne p$) and Jannsen's $p$-adic potentially semistable weight--monodromy theorem ($\ell = p$) for the étale cohomology $H^i_{\mathrm{\acute{e}t}}(X_{\overline{F}}, \overline{\mathbb{Q}}_\ell)$ of every smooth proper variety $X$ over $p$-adic fields and at all places of every number field.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.Proper.weightMonodromy</code>, <code>ReciprocityAllWeights.EtaleCohomologyOfVarieties.WeightMonodromyCohomology.whole</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T031" title="AlgebraicGeometry.Resolution">T031</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T032" title="Functoriality.SmallRank.EtaleCohomology">T032</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T512" title="AlgebraicGeometry.BlowUps">T512</a></div>
+      </article>
+      <article class="result-card" id="Results.artin_type_implies_artin" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#15</span>
+            <code>Results.artin_type_implies_artin</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.artin_type_implies_artin"><strong>Proof route (§3.15) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37684" target="_blank" rel="noopener"><code>Challenge:37684</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L208" target="_blank" rel="noopener"><code>Results.Main:208</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=artin_type_implies_artin">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Weight-zero finiteness ($\mathrm{FontaineMazurTheory.WeightZeroImpliesFiniteImage}$) and Sen-theory classification: every geometric / Hodge--Tate weight-zero Artin-type $\ell$-adic Galois representation over a number field has finite image.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>FontaineMazurTheory.weightZeroImpliesFiniteImage</code>, <code>MainClauses.ArithmeticGeometry.artin_correspondence_holds</code>, <code>SectionsAndComplements.Close.SenTheory.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T113" title="PadicHodgeTheory">T113</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a></div>
+      </article>
+      <article class="result-card" id="Results.weights_zero_one_iff_abelian_varieties" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#16</span>
+            <code>Results.weights_zero_one_iff_abelian_varieties</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.weights_zero_one_iff_abelian_varieties"><strong>Proof route (§3.16) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37686" target="_blank" rel="noopener"><code>Challenge:37686</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L211" target="_blank" rel="noopener"><code>Results.Main:211</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=weights_zero_one_iff_abelian_varieties">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Fontaine--Mazur and Langlands classification in weights $\{0,1\}$ ($\mathrm{WeightsZeroOneIffAbelianVarieties}$): semisimple weight-$1$ $\ell$-adic representations over a number field $K$ coincide up to isogeny with constituents of $\ell$-adic Tate modules of abelian varieties over $K$ (via Faltings's theorem), in bijection with cuspidal automorphic forms of archimedean infinitesimal character entries $\pm \tfrac{1}{2}$.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>AbelianMotives.ClassicalResults₂.PeriodTheorem.faltings</code>, <code>AbelianMotives.ClassicalResults₂.MainTheorems₄.abelian_main_theorem_ell_two</code>, <code>AbelianMotives.ClassicalResults₂.WeightOneSystems.result</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T025" title="Motives">T025</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T005" title="AbelianVarieties">T005</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T002" title="AbcConjecture.NumberFields">T002</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T018" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties">T018</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T026" title="ZilberPink">T026</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T013" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes">T013</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T014" title="AbcConjecture.Foundations">T014</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T017" title="Functoriality.SmallRank.TraceFormula">T017</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T103" title="ArtinConjecture.SolubleLayers.ZetaCocycles">T103</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T128" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces">T128</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T154" title="Functoriality.SmallRank.GroupTheory">T154</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T304" title="AbcConjecture.Preliminaries">T304</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T600" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology">T600</a></div>
+      </article>
+      <article class="result-card" id="Results.hasse_weil_smooth_proper" data-cat="Galois, Motives &amp; p-Adic Hodge Theory">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#17</span>
+            <code>Results.hasse_weil_smooth_proper</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Galois, Motives &amp; p-Adic Hodge Theory</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.hasse_weil_smooth_proper"><strong>Proof route (§3.17) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37692" target="_blank" rel="noopener"><code>Challenge:37692</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L223" target="_blank" rel="noopener"><code>Results.Main:223</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=hasse_weil_smooth_proper">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Hasse--Weil--Serre conjecture for every smooth proper variety $X$ over every number field $F$ (automorphy, meromorphic continuation, Serre archimedean $\Gamma$-factors, functional equation $\Lambda(s) = \pm \Lambda(i+1-s)$, and RH for $H^i_{\mathrm{\acute{e}t}}(X_{\overline{F}}, \overline{\mathbb{Q}}_\ell)$), together with Chow motives, Künneth projectors, and tensor motive properties.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.Proper.lFunctions</code>, <code>MainClauses.ArithmeticGeometry.Projector.result</code>, <code>MainClauses.ArithmeticGeometry.Chow.motiveResult</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T031" title="AlgebraicGeometry.Resolution">T031</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T025" title="Motives">T025</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T013" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes">T013</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T032" title="Functoriality.SmallRank.EtaleCohomology">T032</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T512" title="AlgebraicGeometry.BlowUps">T512</a></div>
+      </article>
+      <article class="result-card" id="Results.section_conjecture_theorem" data-cat="Anabelian Geometry &amp; Differential Equations">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#18</span>
+            <code>Results.section_conjecture_theorem</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Anabelian Geometry &amp; Differential Equations</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.section_conjecture_theorem"><strong>Proof route (§3.18) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37699" target="_blank" rel="noopener"><code>Challenge:37699</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L234" target="_blank" rel="noopener"><code>Results.Main:234</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=section_conjecture_theorem">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Over a number field, rational points on a smooth proper geometrically connected curve of genus $g \ge 2$ correspond to sections up to geometric conjugacy. Such curves exist over every number field. On an open hyperbolic curve, a section determines a rational point or a rational cusp. A birational section of a smooth proper geometrically connected curve determines a rational point and a valuation above it. For each prime $p$, the geometrically pro-$p$ reciprocity criteria ask whether an extension comes from a curve. They test all layers at all levels. The theorem also includes a spectral decomposition and the Drinfeld-Ihara isomorphism $\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \cong \widehat{\mathrm{GT}}$.</div><div class="card-meta-row"><strong>Definitions in Challenge.lean</strong> <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L29493-L29501">Proper sections</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L35066-L35083">Open sections</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L35089-L35104">Birational sections</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36429-L36438">Geometric kernel and cusps</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37022-L37024">Layers</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37127-L37136">Reciprocity</a> · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30478-L30485">Ihara isomorphism</a> · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/index/sections.md">All 55 clauses and their proof references</a></div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>SectionsAndComplements.sectionConjecture</code>, <code>SectionsAndComplements.openConjecture</code>, <code>SectionsAndComplements.birationalConjecture</code>, <code>MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.iharaIsomorphism</code>, <code>MainClauses.AnabelianReciprocity.ProP.proPReciprocityAtEveryPrime</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T159" title="AnabelianGeometry.SectionConjecture">T159</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T040" title="AnabelianGeometry.TeichmullerForms">T040</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T044" title="AnabelianGeometry.ProPReciprocityLaw">T044</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T068" title="AnabelianGeometry.ReciprocityLaw">T068</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T069" title="AnabelianGeometry.CoveringTowers">T069</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T074" title="AnabelianGeometry.GrothendieckTeichmuller">T074</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T005" title="AbelianVarieties">T005</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T002" title="AbcConjecture.NumberFields">T002</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T026" title="ZilberPink">T026</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T003" title="AnabelianGeometry.Foundations.Curves">T003</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T007" title="Functoriality.SmallRank.GaloisRepresentations">T007</a> <a class="topic-pill-inline" href="maps/MAP_1_AnabelianGeometry.html#T009" title="AnabelianGeometry.AtEveryPrime">T009</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T013" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes">T013</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T014" title="AbcConjecture.Foundations">T014</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T017" title="Functoriality.SmallRank.TraceFormula">T017</a> <a href="topics.html?result=section_conjecture_theorem">(+292 more)</a></div>
+      </article>
+      <article class="result-card" id="Results.p_curvature_theorem" data-cat="Anabelian Geometry &amp; Differential Equations">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#19</span>
+            <code>Results.p_curvature_theorem</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Anabelian Geometry &amp; Differential Equations</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.p_curvature_theorem"><strong>Proof route (§3.19) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37725" target="_blank" rel="noopener"><code>Challenge:37725</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L280" target="_blank" rel="noopener"><code>Results.Main:280</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=p_curvature_theorem">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Grothendieck's $p$-curvature conjecture ($\mathrm{GrothendieckKatz.GrothendieckConjecture}$) and Katz's generic differential Galois Lie-algebra conjecture ($\mathrm{KatzConjecture}$) for vector bundles with integrable connection on smooth integral schemes over characteristic-$0$ fields, together with affine-line, coordinate, and function-field forms.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>GrothendieckKatz.grothendieck</code>, <code>GrothendieckKatz.katz</code>, <code>PCurvatureTheory.grothendieck</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T071" title="PCurvature">T071</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T047" title="GaussianModel.MaassForms">T047</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T567" title="GaussianModel.Signature">T567</a></div>
+      </article>
+      <article class="result-card" id="Results.ramanujan" data-cat="Composite Alias Theorems">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#20</span>
+            <code>Results.ramanujan</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Composite Alias Theorems</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.ramanujan"><strong>Proof route (§3.20) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37730" target="_blank" rel="noopener"><code>Challenge:37730</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L288" target="_blank" rel="noopener"><code>Results.Main:288</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=ramanujan">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Composite `type_of%` alias identical to `Results.ramanujan_selberg`.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>Results.ramanujan_selberg</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T034" title="GaussianModel.Ramanujan">T034</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T001" title="Functoriality.SmallRank.AutomorphicForms">T001</a> <a class="topic-pill-inline" href="maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField">T011</a> <a class="topic-pill-inline" href="maps/MAP_4_Challenge_Functoriality.html#T042" title="Functoriality.SmallRank.RealGroups">T042</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T049" title="GaussianModel.ArthurParameters">T049</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T360" title="AutomorphicForms.GeneralLinear.EveryPlace">T360</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T510" title="AutomorphicForms.GeneralLinear.Background">T510</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T542" title="AutomorphicForms.GeneralLinear.AllFields">T542</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T558" title="AutomorphicForms.GeneralLinear.ClassicalMaassForms">T558</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T573" title="AutomorphicForms.GeneralLinear.TemperedEverywhere">T573</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T577" title="AutomorphicForms.GeneralLinear.ClassicalHecke">T577</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T593" title="AutomorphicForms.GeneralLinear.LaplaceEigenvalues">T593</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T639" title="AutomorphicForms.GeneralLinear.TemperedCorollaries">T639</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T672" title="AutomorphicForms.GeneralLinear.TemperedSphericalParameters">T672</a></div>
+      </article>
+      <article class="result-card" id="Results.riemannForMotives" data-cat="Composite Alias Theorems">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#21</span>
+            <code>Results.riemannForMotives</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Composite Alias Theorems</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.riemannForMotives"><strong>Proof route (§3.21) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37732" target="_blank" rel="noopener"><code>Challenge:37732</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L289" target="_blank" rel="noopener"><code>Results.Main:289</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=riemannForMotives">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Composite `type_of%` conjunction of `Results.purity_and_riemann_hypothesis`, `Results.galois_to_automorphic`, and `Results.hasse_weil_smooth_proper`.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>Results.purity_and_riemann_hypothesis</code>, <code>Results.galois_to_automorphic</code>, <code>Results.hasse_weil_smooth_proper</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T031" title="AlgebraicGeometry.Resolution">T031</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a></div>
+      </article>
+      <article class="result-card" id="Results.automorphyOfMotives" data-cat="Composite Alias Theorems">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#22</span>
+            <code>Results.automorphyOfMotives</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Composite Alias Theorems</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.automorphyOfMotives"><strong>Proof route (§3.22) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37734" target="_blank" rel="noopener"><code>Challenge:37734</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L290" target="_blank" rel="noopener"><code>Results.Main:290</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=automorphyOfMotives">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Composite `type_of%` conjunction of `Results.galois_to_automorphic` and `Results.hasse_weil_smooth_proper`.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>Results.galois_to_automorphic</code>, <code>Results.hasse_weil_smooth_proper</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T094" title="Reciprocity.AllWeights">T094</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T031" title="AlgebraicGeometry.Resolution">T031</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a></div>
+      </article>
+      <article class="result-card" id="Results.grandRiemann" data-cat="Composite Alias Theorems">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#23</span>
+            <code>Results.grandRiemann</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Composite Alias Theorems</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.grandRiemann"><strong>Proof route (§3.23) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37736" target="_blank" rel="noopener"><code>Challenge:37736</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L291" target="_blank" rel="noopener"><code>Results.Main:291</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=grandRiemann">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Composite `type_of%` conjunction of `Results.riemann_hypothesis_standard_and_pairs` and `Results.riemann_hypothesis_automorphic_and_sato_tate`.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>Results.riemann_hypothesis_standard_and_pairs</code>, <code>Results.riemann_hypothesis_automorphic_and_sato_tate</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T277" title="Reciprocity.LocalLanglands">T277</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T564" title="AbcConjecture.SerreUniformity">T564</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T631" title="AutomorphicForms.GeneralLinear.SelbergClass">T631</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T639" title="AutomorphicForms.GeneralLinear.TemperedCorollaries">T639</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T673" title="AutomorphicForms.GeneralLinear.TraceMeans">T673</a></div>
+      </article>
+      <article class="result-card" id="Results.eigenvalueOneQuarter" data-cat="Composite Alias Theorems">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#24</span>
+            <code>Results.eigenvalueOneQuarter</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Composite Alias Theorems</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.eigenvalueOneQuarter"><strong>Proof route (§3.24) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37738" target="_blank" rel="noopener"><code>Challenge:37738</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L292" target="_blank" rel="noopener"><code>Results.Main:292</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=eigenvalueOneQuarter">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Composite `type_of%` conjunction of `Results.eigenvalue_one_quarter_implies_artin` and `Results.artin_type_implies_artin`.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>Results.eigenvalue_one_quarter_implies_artin</code>, <code>Results.artin_type_implies_artin</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T010" title="Reciprocity.FontaineMazur">T010</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T282" title="AutomorphicForms.EigenvalueOneQuarter">T282</a></div>
+      </article>
+      <article class="result-card" id="Results.points_are_zeros_definition" data-cat="Framework Non-Vacuity Validations">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#25</span>
+            <code>Results.points_are_zeros_definition</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Framework Non-Vacuity Validations</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.points_are_zeros_definition"><strong>Proof route (§3.25) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37753" target="_blank" rel="noopener"><code>Challenge:37753</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Definitions.lean#L59" target="_blank" rel="noopener"><code>Results.Definitions:59</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=points_are_zeros_definition">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Spectral dictionary and non-vacuity validation ($\mathrm{HardExampleExists}$, $\mathrm{PresentationsExist}$) identifying Néron--Tate Hilbert-space eigenspaces of synthetic rational points of $y^2 = x^3 - x$ over Lie covers of the Gaussian field of integers with the critical-line zeros (with multiplicity) of $\xi_{\mathbb{Q}}(s)$ and unitary cover $L$-functions.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>GaussianFoundations.Points.main</code>, <code>MainClauses.ArithmeticGeometry.Zeros.presentationsExist_holds</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T053" title="GaussianModel.RationalPoints">T053</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T008" title="GaussianModel.SteinbergRankThree">T008</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T034" title="GaussianModel.Ramanujan">T034</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T051" title="GaussianModel.QuaternionForms">T051</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T056" title="GaussianModel.Varieties">T056</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T088" title="GaussianModel.Cohomology">T088</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T567" title="GaussianModel.Signature">T567</a></div>
+      </article>
+      <article class="result-card" id="Results.shtukas_definition" data-cat="Framework Non-Vacuity Validations">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#26</span>
+            <code>Results.shtukas_definition</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Framework Non-Vacuity Validations</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.shtukas_definition"><strong>Proof route (§3.26) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37755" target="_blank" rel="noopener"><code>Challenge:37755</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Definitions.lean#L62" target="_blank" rel="noopener"><code>Results.Definitions:62</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=shtukas_definition">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Existence and non-vacuity validation ($\mathrm{NeBot}$, $\mathrm{Crossings.\kappa\_spec}$) of synthetic number-field shtukas ($\mathrm{AbelianMotives.Shtukas}$) on a measure-heighted flag system ($\mathrm{HeightedPlaceSystem}$) satisfying Frobenius scaling, Galois-representation shtuka attachment, integral Lang spanning, and motivic positivity.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>AbelianMotives.shtukas</code>, <code>GaussianFoundations.Crossings.κ_spec</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T025" title="Motives">T025</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T005" title="AbelianVarieties">T005</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T013" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes">T013</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T018" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties">T018</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T053" title="GaussianModel.RationalPoints">T053</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T128" title="AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces">T128</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T567" title="GaussianModel.Signature">T567</a></div>
+      </article>
+      <article class="result-card" id="Results.periodRings" data-cat="Framework Non-Vacuity Validations">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#27</span>
+            <code>Results.periodRings</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Framework Non-Vacuity Validations</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.periodRings"><strong>Proof route (§3.27) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37757" target="_blank" rel="noopener"><code>Challenge:37757</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Definitions.lean#L65" target="_blank" rel="noopener"><code>Results.Definitions:65</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=periodRings">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Construction and functorial comparison validation of Fontaine's $p$-adic Hodge period rings ($B_{\mathrm{dR}}, B_{\mathrm{cris}}, B_{\mathrm{st}}$) and their comparison functors ($\mathrm{Ring.Rings}$, $\mathrm{Ring.Functors}$).</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>MainClauses.ArithmeticGeometry.Ring.rings</code>, <code>MainClauses.ArithmeticGeometry.Ring.functors</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T113" title="PadicHodgeTheory">T113</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T006" title="GaussianModel.RankTwo">T006</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T008" title="GaussianModel.SteinbergRankThree">T008</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T012" title="GaussianModel.Foundations">T012</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T034" title="GaussianModel.Ramanujan">T034</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T047" title="GaussianModel.MaassForms">T047</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T051" title="GaussianModel.QuaternionForms">T051</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T053" title="GaussianModel.RationalPoints">T053</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T056" title="GaussianModel.Varieties">T056</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T084" title="GaussianModel.Arakelov">T084</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T088" title="GaussianModel.Cohomology">T088</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a href="topics.html?result=periodRings">(+6 more)</a></div>
+      </article>
+      <article class="result-card" id="Results.arthurForm" data-cat="Split Reductive Groups">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#28</span>
+            <code>Results.arthurForm</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Split Reductive Groups</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.arthurForm"><strong>Proof route (§3.28) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37770" target="_blank" rel="noopener"><code>Challenge:37770</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Beyond.lean#L9" target="_blank" rel="noopener"><code>Results.Beyond:9</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=arthurForm">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Arthur-form unramified spectral parameter localization ($\mathrm{ArthurRamanujanSplitReductive}$) and Langlands dual Lie-algebra existence and non-vacuity for Chevalley and split reductive groups over number fields.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>ArthurParameters.ramanujan_conjecture_arthur_form</code>, <code>SectionsAndComplements.Close.SplitReductiveGroups.result</code>, <code>ArthurParameters.DualLieAlgebra.exists_dual</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T049" title="GaussianModel.ArthurParameters">T049</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T051" title="GaussianModel.QuaternionForms">T051</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T053" title="GaussianModel.RationalPoints">T053</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T056" title="GaussianModel.Varieties">T056</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T084" title="GaussianModel.Arakelov">T084</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T088" title="GaussianModel.Cohomology">T088</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T567" title="GaussianModel.Signature">T567</a></div>
+      </article>
+      <article class="result-card" id="Results.genericTempered" data-cat="Split Reductive Groups">
+        <div class="card-head">
+          <div class="card-title">
+            <span style="color:var(--fg-muted);">#29</span>
+            <code>Results.genericTempered</code>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Split Reductive Groups</span>
+          </div>
+          <div class="card-links">
+            <a href="architecture.html#route-Results.genericTempered"><strong>Proof route (§3.29) →</strong></a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37775" target="_blank" rel="noopener"><code>Challenge:37775</code> ↗</a>
+            <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Beyond.lean#L15" target="_blank" rel="noopener"><code>Results.Beyond:15</code> ↗</a>
+            <a href="maps/MAP_4_Challenge_Functoriality.html#T110">T110 Audit</a>
+            <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">T021 Audit</a>
+            <a href="topics.html?result=genericTempered">Feeding topics →</a>
+          </div>
+        </div>
+        <div>Shahidi's generic Ramanujan conjecture at Iwahori level ($\mathrm{GenericIwahoriTemperedness}$): every generic Iwahori-spherical irreducible unitary representation of $G(E_v)$ weakly contained in $L^2(G(E)\backslash G(\mathbb{A}_E))$ for a split reductive group $G$ over a number field $E$ is tempered.</div>
+        <div class="card-meta-row"><strong>Proof entrypoints:</strong> <code>ArthurParameters.generic_tempered_of_iwahori_fixed</code></div>
+        <div class="card-meta-row"><strong>Mapped/key topics:</strong> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T049" title="GaussianModel.ArthurParameters">T049</a> <a class="topic-pill-inline" href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021" title="Results">T021</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T028" title="GaussianModel.AllRanks">T028</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T037" title="GaussianModel.FiniteCovers">T037</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T051" title="GaussianModel.QuaternionForms">T051</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T053" title="GaussianModel.RationalPoints">T053</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T056" title="GaussianModel.Varieties">T056</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T080" title="GaussianModel.AbcAndZeta">T080</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T084" title="GaussianModel.Arakelov">T084</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T088" title="GaussianModel.Cohomology">T088</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T105" title="GaussianModel.TensorProducts">T105</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T191" title="GaussianModel.LanglandsGroup">T191</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T450" title="GaussianModel.Corollaries">T450</a> <a class="topic-pill-inline" href="maps/MAP_2_GaussianModel.html#T567" title="GaussianModel.Signature">T567</a> <a class="topic-pill-inline" href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T573" title="AutomorphicForms.GeneralLinear.TemperedEverywhere">T573</a></div>
+      </article>
+      </div>
+    </section>
+
+    <section style="margin-top:2.4rem;">
+      <h2>3. Complete 16-Prefix Coverage Breakdown (<a href="topics.html">explore all 700 topics →</a>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Top-Level Prefix</th>
+              <th class="num">Topics</th>
+              <th class="num">Indexed Files</th>
+              <th class="num">Indexed Lines</th>
+              <th class="num">Declarations</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="topics.html?prefix=AnabelianGeometry"><code>AnabelianGeometry</code></a></td><td class="num">292</td><td class="num">42,847</td><td class="num">4,246,609</td><td class="num">277,234</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_1_AnabelianGeometry.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=GaussianModel"><code>GaussianModel</code></a></td><td class="num">83</td><td class="num">26,908</td><td class="num">3,461,337</td><td class="num">394,428</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_2_GaussianModel.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=ArtinConjecture"><code>ArtinConjecture</code></a></td><td class="num">103</td><td class="num">24,666</td><td class="num">2,819,112</td><td class="num">242,040</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_3_ArtinConjecture.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=Functoriality"><code>Functoriality</code></a></td><td class="num">44</td><td class="num">6,318</td><td class="num">2,554,800</td><td class="num">221,371</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_4_Challenge_Functoriality.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=Reciprocity"><code>Reciprocity</code></a></td><td class="num">34</td><td class="num">5,016</td><td class="num">1,680,255</td><td class="num">138,667</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=AlgebraicGeometry"><code>AlgebraicGeometry</code></a></td><td class="num">25</td><td class="num">2,747</td><td class="num">1,021,045</td><td class="num">62,584</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=AbcConjecture"><code>AbcConjecture</code></a></td><td class="num">4</td><td class="num">5,183</td><td class="num">694,187</td><td class="num">60,876</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=AutomorphicForms"><code>AutomorphicForms</code></a></td><td class="num">107</td><td class="num">7,839</td><td class="num">674,592</td><td class="num">59,565</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=AbelianVarieties"><code>AbelianVarieties</code></a></td><td class="num">1</td><td class="num">2,470</td><td class="num">383,180</td><td class="num">33,490</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=Results"><code>Results</code></a></td><td class="num">1</td><td class="num">1,742</td><td class="num">196,253</td><td class="num">17,367</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=Motives"><code>Motives</code></a></td><td class="num">1</td><td class="num">1,235</td><td class="num">177,106</td><td class="num">16,068</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=ZilberPink"><code>ZilberPink</code></a></td><td class="num">1</td><td class="num">939</td><td class="num">172,627</td><td class="num">13,410</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=ForMathlib"><code>ForMathlib</code></a></td><td class="num">1</td><td class="num">767</td><td class="num">105,645</td><td class="num">11,071</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=PCurvature"><code>PCurvature</code></a></td><td class="num">1</td><td class="num">659</td><td class="num">71,715</td><td class="num">7,393</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=Challenge"><code>Challenge</code></a></td><td class="num">1</td><td class="num">1</td><td class="num">37,780</td><td class="num">5,228</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_4_Challenge_Functoriality.html">Read map →</a></td></tr><tr><td><a href="topics.html?prefix=PadicHodgeTheory"><code>PadicHodgeTheory</code></a></td><td class="num">1</td><td class="num">160</td><td class="num">35,401</td><td class="num">2,923</td><td><span class="badge badge-ok">Complete</span> · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html">Read map →</a></td></tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td class="num"><strong>700</strong></td>
+              <td class="num"><strong>129,497</strong></td>
+              <td class="num"><strong>18,331,644</strong></td>
+              <td class="num"><strong>1,563,715</strong></td>
+              <td><strong>700 / 700 mapped (100.0% of lines)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="site-footer">
+      <h3 style="color:var(--fg);margin-top:0;">Credits, Provenance, and Rights</h3>
+      
+      <ul>
+        <li>AI-produced corrections to the proof index, results 7 and 18 and the file counts by Codex (OpenAI GPT-6.3 Astra, Ultra).</li>
+        <li><strong>Static indexing and declaration-inspection tools</strong> (<code>tools/gln_index.py</code>, <code>tools/show.py</code>): AI-created by <code>Claude Opus 5.5 (Anthropic) at effort max</code>; CLI portability adaptations by <code>Gemini 4 Carbon at high effort</code>.</li>
+        <li><strong>Mathematical topic maps and TSV tables</strong> (<code>maps/</code>): AI-written by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>.</li>
+        <li><strong>Global architecture and 29-theorem proof-route synthesis</strong> (<a href="architecture.html"><code>MAP.md</code></a>): AI-written by <code>Gemini 4 Carbon at high effort</code>, synthesizing topic maps by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>.</li>
+        <li><strong>LaTeX PDF edition and web navigator</strong> (<code>constantterm-gln-atlas.pdf</code>, <code>tex/</code>, <code>docs/</code>, <code>tools/build_editions.py</code>): AI-typeset and AI-created by <code>Gemini 4 Carbon at high effort</code>.</li>
+      </ul>
+      <p>
+        All AI-written mathematical prose, topic maps, TSV tables, web pages, LaTeX sources, and helper scripts created for this repository are dedicated to the public domain under
+        <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/LICENSE" target="_blank" rel="noopener">CC0 1.0 Universal</a>.
+        The upstream Lean 4 library <a href="https://github.com/constantterm/gln" target="_blank" rel="noopener"><code>constantterm/gln</code></a> is a separate work licensed under <code>Apache-2.0</code> by its upstream author(s).
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>
