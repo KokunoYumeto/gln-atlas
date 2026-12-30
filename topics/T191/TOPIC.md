@@ -2,7 +2,7 @@
 
 - **Topic ID:** `T191` (`GaussianModel.LanglandsGroup`, `192` files, `16,349` indexed lines, `1,596` declarations).
 - **Repository:** `constantterm/gln`, commit `2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474` (Lean `v4.34.1`, Mathlib `v4.34.1`).
-- **Model Attribution:** AI-written mathematical proof walkthrough by `Gemini 4 Carbon at high effort`. Generated.
+- **Model Attribution:** AI-written mathematical proof walkthrough by `Gemini 4 Carbon at high effort`.
 
 ---
 

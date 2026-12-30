@@ -2,7 +2,7 @@
 
 - **Topic ID:** `T021` (`Results`, `1,742` files, `196,253` indexed lines, `17,367` declarations).
 - **Repository:** `constantterm/gln`, commit `2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474` (Lean `v4.34.1`, Mathlib `v4.34.1`).
-- **Model Attribution:** AI-written mathematical proof walkthrough by `Gemini 4 Carbon at high effort`. Generated. AI-produced corrections to the statements of results 7 and 18 by Codex (OpenAI GPT-6.3 Astra, Ultra).
+- **Model Attribution:** AI-written mathematical proof walkthrough by `Gemini 4 Carbon at high effort`. AI-produced corrections to the statements of results 7 and 18 by Codex (OpenAI GPT-6.3 Astra, Ultra).
 
 ---
 
