@@ -1,6 +1,7 @@
 (function () {
   const root = document.documentElement;
-  const saved = localStorage.getItem('gln_atlas_theme');
+  let saved;
+  try { saved = localStorage.getItem('gln_atlas_theme'); } catch (_) {}
   if (saved === 'dark' || saved === 'light') {
     root.setAttribute('data-theme', saved);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -8,6 +9,14 @@
   }
 
   window.addEventListener('DOMContentLoaded', function () {
+    const header = document.querySelector('.site-header');
+    function measureHeader() {
+      const height = header && getComputedStyle(header).position === 'sticky'
+        ? header.getBoundingClientRect().height : 0;
+      root.style.setProperty('--reader-offset', Math.ceil(height + 14) + 'px');
+    }
+    measureHeader();
+    if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
     const btn = document.getElementById('theme-toggle');
     if (btn) {
       const syncLabel = () => {
@@ -53,6 +62,28 @@
         }, { rootMargin: '1200px 0px' });
         blocks.forEach(el => obs.observe(el));
       }
+    }
+
+    // Re-align a deep link once the initial math layout and fonts have settled.
+    const arrival = location.hash;
+    let interrupted = false;
+    function cancelAlignment() { interrupted = true; }
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+      window.addEventListener(event, cancelAlignment, {once:true, passive:true});
+    }
+    if (arrival) {
+      const align = () => {
+        if (interrupted || location.hash !== arrival) return;
+        const target = document.getElementById(arrival.slice(1));
+        if (target && target.matches('.topic-heading, .assembly-step')) {
+          measureHeader();
+          target.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      };
+      window.addEventListener('load', () => {
+        align();
+        if (document.fonts) document.fonts.ready.then(align);
+      }, {once:true});
     }
 
     // TOC sidebar live filter + scroll spy

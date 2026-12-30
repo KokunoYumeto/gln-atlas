@@ -19,7 +19,6 @@
     if (params.get('prio')) elPrio.value = params.get('prio');
     if (params.get('result')) elResult.value = params.get('result');
 
-    const UPSTREAM_TREE = elList.dataset.upstreamTree;
 
     function prioBadge(p) {
       if (!p) return '';
@@ -33,7 +32,7 @@
       const titleLink = t.mapped
         ? '<a href="' + t.map_html + '">' + t.id + ' <code>' + t.prefix + '</code></a>'
         : '<span>' + t.id + ' <code>' + t.prefix + '</code></span>';
-      const upstreamPath = t.prefix === 'Challenge' ? (UPSTREAM_TREE.replace('/tree/', '/blob/') + '/Challenge.lean') : (UPSTREAM_TREE + '/' + t.prefix.replace(/\./g, '/'));
+      const upstreamPath = t.source_url;
       let body = '';
       if (t.mapped) {
         body += '<div class="topic-desc" style="margin-top:0.45rem;">' + t.desc_html + '</div>';
@@ -114,6 +113,7 @@
       const res = elResult.value;
       filtered = data.filter(t => {
         if (pref && t.top !== pref) return false;
+        if (st === 'walkthrough' && !t.walk_html) return false;
         if (st === 'mapped' && !t.mapped) return false;
         if (st === 'wip' && t.mapped) return false;
         if (pr && t.prio !== pr) return false;

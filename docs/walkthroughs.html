@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worked Proof Walkthroughs (25 / 700) — constantterm/gln Mathematical Atlas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span>constantterm/gln Atlas</span>
+        <span class="brand-sub">commit 2e2c0bfdd88e</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="">Overview &amp; 29 Theorems</a>
+<a href="topics.html" class="">700-Topic Directory</a>
+<a href="walkthroughs.html" class="active">Walkthroughs</a>
+<a href="sections.html" class="">Section guide</a>
+<a href="architecture.html" class="">Architecture &amp; 29 Routes</a>
+<a href="maps/MAP_1_AnabelianGeometry.html" class="">MAP 1</a>
+<a href="maps/MAP_2_GaussianModel.html" class="">MAP 2</a>
+<a href="maps/MAP_3_ArtinConjecture.html" class="">MAP 3</a>
+<a href="maps/MAP_4_Challenge_Functoriality.html" class="">MAP 4</a>
+<a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html" class="">MAP 5</a>
+<a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html" class="">MAP 6</a>
+        <a class="btn-header btn-pdf" href="https://github.com/KokunoYumeto/gln-atlas/raw/main/constantterm-gln-atlas.pdf">PDF Edition</a>
+        <a class="btn-header" href="https://github.com/KokunoYumeto/gln-atlas" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="theme-toggle" class="btn-header btn-theme" type="button">Dark theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h1>Proof walkthroughs</h1>
+      <p>These longer readings cover <strong>25 of 700</strong> topics.
+      Choose a title for its definitions and statements, or go straight to the proof discussion.
+      The accompanying tables contain 413 rows of definitions, statements and references.</p>
+      <p><a href="architecture.html">Overview and theorem outlines</a> ·
+        <a href="topics.html">All topics</a> ·
+        <a href="https://github.com/KokunoYumeto/gln-atlas/tree/main/topics">Latest reading files on GitHub ↗</a></p>
+    </section>
+
+    <div class="results-grid">
+
+      <article class="topic-card" id="T001">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T001.html"><strong>T001 <code>Functoriality.SmallRank.AutomorphicForms</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">16 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1,114 files · 428,244 lines · 37,523 decls</span>
+            · <a href="topics/T001.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T001">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T001/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/SmallRank/AutomorphicForms" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Global automorphic-forms engine on $\mathrm{GL}_n$, definite unitary groups, $U(2,2)$, definite quaternion algebras, odd/even quasi-split unitary and symplectic groups, and metaplectic covers: Flath decomposition and strong multiplicity one, prime-cyclic and soluble base change and automorphic induction, non-soluble Galois descent and Brauer/Dwork descent, definite-unitary Taylor--Wiles and weight-zero congruence systems, $\mathrm{GL}_2$/$\mathrm{PGL}_2$/$U(2,2)$ locally symmetric cohomology, global Jacquet--Langlands, Eisenstein meromorphic continuation, Poincar\&#x27;e series and odd-unitary/symplectic generic lifts, Luo--Rudnick--Sarnak bounds $\frac{1}{2}-\frac{1}{2\lfloor n/2\rfloor}$, unconditional temperedness for $n\le 6$, essentially self-dual $n=7$, or algebraic/single-place tempered forms over totally real or CM fields, generic Sato--Tate, and abelian-surface potential modularity</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>49 direct imports from Results (19/29 Results in import closure); heavy name-level reach across all 29 Results (27,221--27,235 of 27,245 reachable decls, peaking at 27,235 on ramanujan_selberg and eigenvalue_one_quarter_implies_artin)</span></div>
+      </article>
+      <article class="topic-card" id="T002">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T002.html"><strong>T002 <code>AbcConjecture.NumberFields</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">12 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">3,080 files · 422,326 lines · 29,802 decls</span>
+            · <a href="topics/T002.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T002">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T002/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AbcConjecture/NumberFields" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves uniform, computable, and explicit-tower $abc$ over $\mathbb{Q}$ and number fields ($\operatorname{tower}_{10}$ and $\operatorname{tower}_9$), $\operatorname{tower}_3$ relative sharp-discriminant $abc$, computable curve height bounds, $\operatorname{tower}_3$ degree-free algebraic-points Vojta/hypersurface/Gauss-map height inequalities, Siegel theta-product spanning and theta-ring normality, and complex-analytic Riemann--Torelli</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; heavy reach: section_conjecture_theorem (13727 decls), weights_zero_one_iff_abelian_varieties (12306 decls); baseline 292 decls across all 29</span></div>
+      </article>
+      <article class="topic-card" id="T012">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T012.html"><strong>T012 <code>GaussianModel.Foundations</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">17 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">2,161 files · 274,093 lines · 37,811 decls</span>
+            · <a href="topics/T012.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T012">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T012/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Self-contained Mathlib-only foundation of continuous-rank sited linear algebra (<code>Lin</code>, <code>World</code>, <code>Sheaves</code>, <code>Places</code>), prime-congruent subspace codes, categorical ultralimit curves with continuous Riemann--Roch and Weil bump kernels, continuous Galois theory of the field of integers $\Theta.\mathrm{field}$, unconditional proofs of $\zeta(s)$ RH and RH on $0 &lt; \operatorname{Re}(s) &lt; 1$ for all finite- and infinite-order Hecke characters over every number field, and sliding-function proofs of $\ell$-adic purity, motivic/system RH, and one-weight Sato--Tate.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: riemann_hypothesis_standard_and_pairs, grandRiemann, shtukas_definition; closure: 28/29 (all except periodRings)</span></div>
+      </article>
+      <article class="topic-card" id="T017">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T017.html"><strong>T017 <code>Functoriality.SmallRank.TraceFormula</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">30 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">402 files · 219,117 lines · 19,041 decls</span>
+            · <a href="topics/T017.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T017">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T017/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/SmallRank/TraceFormula" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Four trace-formula engines for $\mathrm{GL}_n$, unitary groups, and division algebras without Arthur&#x27;s general $(G,M)$-family formula: elementary Jacquet--Rallis Fourier proof of the unramified unitary fundamental lemma for $a+b\le q$ (UnitaryTraceFormula.fl) and endoscopic $\kappa$-orbital Euler products (euler); cochain-truncated CM twisted trace formula with exponential cutoff stabilization and $P^m$ Satake annihilation of boundary Eisenstein packets (TwistedTraceFormula.spec) yielding definite/odd-unitary base change and descent (UnitaryBaseChange.main, UnitaryTraceComparison.four&#x27;); Deligne--Kazhdan simple trace formula for prime-cyclic base change (SimpleTraceFormula.gc), supercuspidal globalisation (glob), local/global division-algebra Jacquet--Langlands, and PEL unitary Shimura ordinary fixed-point comparison (galoisRepWeightZeroUnitary_of_parahoricToSpherical); and unconditional rank-$2$ Saito--Shintani--Langlands $\mathrm{GL}_2$ base change (CyclicBaseChange.baseChange2) plus quaternion Jacquet--Langlands</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>2 direct imports from Results (19/29 Results in import closure); heavy name-level reach across all 29 Results (14,044--14,060 of 14,066 reachable decls, peaking at 14,060 on section_conjecture_theorem, 14,055 on weights_zero_one_iff_abelian_varieties, and 14,049 on functoriality_all_representations)</span></div>
+      </article>
+      <article class="topic-card" id="T021">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T021.html"><strong>T021 <code>Results</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">31 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1,742 files · 196,253 lines · 17,367 decls</span>
+            · <a href="topics/T021.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T021">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T021/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Assembly layer: restates the 29 challenge theorems in per-subject statement files and proves each by glue from master theorems (models, Field.result, grand_riemann_hypothesis_holds, IntegralRep.main, descents) transported from model fields to all number fields</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>all 29</span></div>
+      </article>
+      <article class="topic-card" id="T024">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T024.html"><strong>T024 <code>ArtinConjecture.GaloisFields.AutomorphicForms</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">15 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1,806 files · 184,308 lines · 12,983 decls</span>
+            · <a href="topics/T024.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T024">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T024/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/GaloisFields/AutomorphicForms" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Develops cohomological and spectral automorphic forms on $\mathrm{GL}_N$ over abelian-by-Galois field towers, proving Galois sign determination from <code>LLC</code>, Stokes wedge pairings with theta-ray forms, bottom-degree cohomology occurrence, and cyclic/toral base change.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Feeds Exit EF (via T290, T022, T087, T016, T011) and Exit Layers (via T334) -&gt; 23/29 upward trace; 18/26 import closure</span></div>
+      </article>
+      <article class="topic-card" id="T028">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T028.html"><strong>T028 <code>GaussianModel.AllRanks</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">15 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1,204 files · 170,775 lines · 21,831 decls</span>
+            · <a href="topics/T028.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T028">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T028/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves unconditionally, without passing through Langlands reciprocity, entire continuation and the Riemann hypothesis in $\{\operatorname{Re} s &gt; \frac{1}{2}\}$ for incomplete standard $L$-functions together with the full Godement--Jacquet critical-line theorem ($\operatorname{Re}\rho = \frac{1}{2}$ for every common zero of all global zeta integrals $Z(F,s)$) for all bounded cuspidal Hecke eigenforms on $\mathrm{GL}_n(\mathbb{A}_E)$ in every rank $n \ge 1$ over every number field $E$, refuting off-line zeros by a synthetic shtuka toric Chow intersection and Hodge-index sign contradiction.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 25/29 (all except <code>arthurForm</code>, <code>genericTempered</code>, <code>periodRings</code>, <code>points_are_zeros_definition</code>)</span></div>
+      </article>
+      <article class="topic-card" id="T038">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T038.html"><strong>T038 <code>Functoriality.SmallRank.PadicGroups</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">27 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">361 files · 128,501 lines · 13,129 decls</span>
+            · <a href="topics/T038.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T038">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T038/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/SmallRank/PadicGroups" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Non-archimedean representation theory and local Langlands correspondence for $\mathrm{GL}_n(F_v)$, division-algebra units $D^\times$, quasi-split odd/even unitary groups, $\mathrm{Sp}_{2n}(F_v)$, and metaplectic covers: Bernstein geometric lemma, Badulescu--Renard and Zelevinsky segment classification, Gelfand--Kazhdan Whittaker uniqueness, Casselman--Shalika and Gindikin--Karpelevich formulas, Shahidi local coefficients on $\mathrm{Sp}_{2n}$, Gross--Reeder simple supercuspidal types, Fintzen--Shin characters, Taylor--Wiles parahoric Hecke relations and Shimura parahoric traces, inert unitary double-coset matching, and unconditional supercuspidal local Langlands plus small-rank totally real/CM functoriality</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>22 direct imports from Results (19/29 Results in import closure); heavy name-level reach across all 29 Results (9,123--9,133 of 9,135 reachable decls, peaking at 9,133 on automorphic_to_galois and 9,129 on galois_to_automorphic)</span></div>
+      </article>
+      <article class="topic-card" id="T042">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T042.html"><strong>T042 <code>Functoriality.SmallRank.RealGroups</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">21 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">223 files · 119,922 lines · 13,822 decls</span>
+            · <a href="topics/T042.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T042">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T042/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/SmallRank/RealGroups" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Archimedean representation theory, locally symmetric cohomology, Euler--Poincar\&#x27;e/twisted chain-map pseudo-coefficients, and archimedean Rankin--Selberg functional equations for $\mathrm{GL}_n(\mathbb{R})$, $\mathrm{GL}_n(\mathbb{C})$, $U(n+1,n)$, and $\mathrm{Sp}_{2n}(\mathbb{R})$: Knapp--Zuckerman Langlands classification on unitary matrix-coefficient modules, Jacquet--Shalika $&lt;1/2$ exponent bounds, Capelli and Harish-Chandra $\Xi$ estimates, Godement Schwartz sections and $\Gamma$-factor local functional equations, oscillator/dual-pair generic discrete series on $U(n+1,n)$, locally symmetric de Rham/Hodge cohomology, and compactly supported Euler--Poincar\&#x27;e Lefschetz kernels</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>6 direct imports from Results (19/29 Results in import closure); heavy name-level reach across all 29 Results (11,704--11,784 of 11,788 reachable decls, peaking at 11,784 on ramanujan_selberg, eigenvalue_one_quarter_implies_artin, words, galois_to_automorphic, automorphic_to_galois)</span></div>
+      </article>
+      <article class="topic-card" id="T044">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T044.html"><strong>T044 <code>AnabelianGeometry.ProPReciprocityLaw</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">12 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">952 files · 117,200 lines · 10,495 decls</span>
+            · <a href="topics/T044.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T044">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T044/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPReciprocityLaw" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves the pro-$p$ anabelian reciprocity law and unique-isomorphism pro-$p$ Grothendieck conjecture over number fields at every prime $p$ (including $p = 2$, via $2$-adic theta formal groups, heat-equation crystalline comparison, and Amice-Laplace period bounds) for closed and punctured hyperbolic curves, characterizing curve extensions both by cofinite unramifiedness plus local geometricity at $v \mid p$ and by weight-$1$ Weil/automorphic layers, and matching normalized or asymmetric eigenform towers bijectively with curves.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 0/4, RL 0/12, Forms 0/6, ProP 14/14, Tower 0/21]; supplies declarations: asymmetricEigenformsAreCurves, bothCasesOccurWithCusps, closedProPReciprocityAtEveryPrime, curveIsUnique, curveIsUniqueUpToUniqueIso, curvesAreGeometric, eigenformsAreCurves, exists_isGeometric, exists_not_isGeometric, proPLawAtEveryPrime, proPLawWithCuspsAtEveryPrime, proPReciprocityAtEveryPrime, puncturedCurveIsUnique, puncturedCurvesAreGeometric</span></div>
+      </article>
+      <article class="topic-card" id="T056">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T056.html"><strong>T056 <code>GaussianModel.Varieties</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">11 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">576 files · 89,523 lines · 10,431 decls</span>
+            · <a href="topics/T056.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T056">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T056/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Varieties" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Constructs a $Z$-equivariant polarized $\mathbb{C}$-valued Weil cohomology (<code>EquivariantWeilCohomology</code>) with Hard Lefschetz, Hodge--Riemann positivity, and operator-germ cycle classes (<code>OfCycles</code>) on smooth projective $\mathbb{Q}$-varieties, proving flow-invariant synthetic Tate generation, Grothendieck--Lefschetz point counts at almost all primes, and Hasse--Weil continuation and RH ($\operatorname{Re}(s)=(j+1)/2$ on $\operatorname{Re}(s)&gt;j/2$, <code>GaussianVarieties.hasseWeil</code>).</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 25/29 (all except arthurForm, genericTempered, periodRings, points_are_zeros_definition)</span></div>
+      </article>
+      <article class="topic-card" id="T071">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T071.html"><strong>T071 <code>PCurvature</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">25 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">659 files · 71,715 lines · 7,393 decls</span>
+            · <a href="topics/T071.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T071">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T071/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves Grothendieck&#x27;s $p$-curvature conjecture and Katz&#x27;s differential Galois Lie algebra conjecture on $\mathbb{A}^1$ over number fields and for vector bundles with integrable connection on smooth integral varieties in characteristic $0$, via Siegel--Bombieri jet hulls, Dwork Frobenius unit-root and Rankin purity theorems, and Stepanov&#x27;s method.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: <code>p_curvature_theorem</code> (all 659 modules in closure, 437 theorems reached)</span></div>
+      </article>
+      <article class="topic-card" id="T075">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T075.html"><strong>T075 <code>AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">10 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">169 files · 65,904 lines · 2,894 decls</span>
+            · <a href="topics/T075.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_6_Results_Motives_AlgebraicGeometry_Abc.html#T075">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T075/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AlgebraicGeometry/CurvesAndAbelianSchemes/Proofs" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Card-isolation tactic harness (Proofs.OpenCommand: p2m_exact_reverting, \#p2m_type_eq) plus 168 proof modules re-exported by Theorems.*: the 21,396-line proof of the global residue theorem $\sum_v\mathrm{Res}_v(\omega)=0$ on curves, the 25,538-line non-archimedean Tate curve $E_q$ equation/group-law/uniformisation proofs, and Weierstrass torsion ($\#E[n]=n^2$), Weil pairing, and $T_p E$ Frobenius charpoly $X^2-a_\ell X+\ell$</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>in import closure of all 29 via OpenCommand and Theorems.*; feeds section_conjecture_theorem via ResidueTheorem (T050) and Reciprocity.FontaineMazur via EllipticCurves (T462); 30 reachable decls (baseline 28)</span></div>
+      </article>
+      <article class="topic-card" id="T081">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T081.html"><strong>T081 <code>ArtinConjecture.AllFields.Complexes</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">16 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">408 files · 61,766 lines · 7,592 decls</span>
+            · <a href="topics/T081.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T081">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T081/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/AllFields/Complexes" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Defines the patched-sheet interface <code>ArtinAllFields.Theory</code>, constructs ordinary adelic chain complexes and Kronecker--Sczech distributions, proves uniform rank-step framing (<code>Zeta.framed</code>), and constructs standard Kronecker class families over $W(\overline{\mathbb{F}}_p)$ matching the Iwasawa $\xi$-element.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Directly supplies exists_kroneckerClassFamily to EF.ordinary in T011 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
+      </article>
+      <article class="topic-card" id="T097">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T097.html"><strong>T097 <code>Functoriality.SmallRank.Assembly</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">18 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">192 files · 44,908 lines · 4,281 decls</span>
+            · <a href="topics/T097.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T097">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T097/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/SmallRank/Assembly" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Master assembly of the 1.89M-line SmallRank sub-library: discharges GaloisRepWeightZeroUnitary (ModusPonensForm.ga1) from \&#x27;etale/crystalline cohomology and PEL unitary Shimura models, executes the Kisin-ring/Dwork-family symmetric-power bootstrap to prove classical Maass Selberg $\lambda\ge 1/4$ and Ramanujan $|a_p|\le 2$ (Maass.final), and proves supercuspidal LLC, totally real and CM functoriality, solvable transfers, rank $\le 6$ / self-dual rank $7$ Ramanujan, $\mathrm{GL}_2/\mathrm{GL}_3$ Sato--Tate, no Landau--Siegel zeros, global Jacquet--Langlands, and modularity of all elliptic curves over totally real fields</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>3 direct imports from Results (87 from Reciprocity, 85 from ArtinConjecture); import closure 19/29 Results; name-level reach 1716--1717 decls across all 29 (min distance 2 via ModusPonensForm.ga1 and cuspFormExistsEveryRank_holds)</span></div>
+      </article>
+      <article class="topic-card" id="T135">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T135.html"><strong>T135 <code>Reciprocity.RegularWeight.PadicGroups</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">20 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">30 files · 26,693 lines · 2,377 decls</span>
+            · <a href="topics/T135.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T135">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T135/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/RegularWeight/PadicGroups" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Defines the universal local Langlands correspondence interface (<code>LF</code>, <code>WD</code>, <code>Irr</code>, JPSS local $L$- and $\varepsilon$-factors, Henniart uniqueness) quantified over in <code>Results</code>, proves the local Weil--Deligne model bijection, and develops Iwahori, pro-$p$ Iwahori, parahoric, and supercuspidal-type theory for $\mathrm{GL}_n(K)$.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct statement/interface in <code>Results.Main</code> (11 theorems incl.\ <code>local_langlands_theorem</code>, <code>galois_to_automorphic</code>, <code>automorphic_to_galois</code>); closure: 24 <code>Results</code> (up to 1743 thms reached)</span></div>
+      </article>
+      <article class="topic-card" id="T191">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T191.html"><strong>T191 <code>GaussianModel.LanglandsGroup</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">17 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">192 files · 16,349 lines · 1,596 decls</span>
+            · <a href="topics/T191.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T191">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T191/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/LanglandsGroup" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Constructs the universal absolute Galois cover $N : \mathrm{Cover}\;\Theta\;Z$ of the continuous-rank field of integers $\Theta.\mathrm{field}$, proves model-independence (<code>SameGroup</code>) and existence of index-$[E:\mathbb{Q}]$ label subgroups <code>Labels N E</code> for every number field $E$, and shows that every <code>Equipped L</code> world represents motives, Hecke characters, $\mathrm{GL}_2$ cusp forms, degree-$3$ division-algebra Steinberg forms, and rank-$3$ transfers (<code>CarriesAll</code>, <code>TensorProductRiemannHypothesis</code>).</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: cusp_forms_equiv_irreducible_representations (statement and proof via covers); closure: 24/29 (all except arthurForm, genericTempered, p_curvature_theorem, periodRings, points_are_zeros_definition)</span></div>
+      </article>
+      <article class="topic-card" id="T251">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T251.html"><strong>T251 <code>Functoriality.AdmissibleClasses</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">12 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">64 files · 11,769 lines · 832 decls</span>
+            · <a href="topics/T251.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_4_Challenge_Functoriality.html#T251">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T251/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Functoriality/AdmissibleClasses" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Class-parametric functoriality engine: from GaloisRepWeightZeroUnitary and a closed field-class frame Fr $\mathcal{C}$, proves the eleven cuspidality criteria, exact archimedean/finite base change and induction, $\mathrm{GL}_n\times\mathrm{GL}_{n&#x27;}$ tensor products and tensor rigidity, $\mathrm{GL}_2$ symmetric powers, and rank $\le 6$ / self-dual rank $7$ temperedness over $\mathcal{C}$ (unconditionally over solvable-admissible fields in joint2_adm, and over all fields via T513/T488; $A_5$-tower Props in Statements remain uninstantiated blueprints)</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>import closure 18/29 Results (via T513 into Reciprocity.AllWeights); name-level reach 161 decls across all 29 (min distance 6 via number_field_class_frame_of_criterion_frame and k67)</span></div>
+      </article>
+      <article class="topic-card" id="T263">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T263.html"><strong>T263 <code>GaussianModel.FormsAsCovers.HallTheorem</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">10 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">83 files · 10,751 lines · 1,034 decls</span>
+            · <a href="topics/T263.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T263">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T263/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/FormsAsCovers/HallTheorem" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves a continuous-rank operator-field Hall marriage and $\varepsilon$-intertwiner theorem (<code>Hall.marriage</code>, <code>near_iso_of_ranks</code>) and transfers wild countable-site affine endomorphism pencils on abelian length categories into ranked linear worlds (<code>exists_lin_action</code>, <code>hall</code>)</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 25/29</span></div>
+      </article>
+      <article class="topic-card" id="T446">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T446.html"><strong>T446 <code>GaussianModel.FormsAsCovers.MainTheorem.MainTheorem</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">18 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">28 files · 2,112 lines · 183 decls</span>
+            · <a href="topics/T446.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T446">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T446/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/FormsAsCovers/MainTheorem/MainTheorem" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Assembles the entire <code>FormsAsCovers</code> summit contradiction along the filter <code>choices G</code>: pairs <code>NearSheaf</code> signals, <code>FarBound</code> deep wing bounds, and <code>PiecesTheorem</code> decompositions on $6$-axis product frames to force periodic filtered prime-means of $(\operatorname{Re}\sum_i \alpha_{\mathfrak{p},i})^2$ to $0$ (<code>tendsto_filtered</code>), proving <code>Summit.Main.every_form</code> (<code>KnownAtInfinity</code> $\to$ <code>Gaussian</code> $\wedge$ <code>Rational</code>)</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
+      </article>
+      <article class="topic-card" id="T508">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T508.html"><strong>T508 <code>AutomorphicForms.GeneralLinear.BridgeLanglandsGroup</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">10 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">8 files · 834 lines · 153 decls</span>
+            · <a href="topics/T508.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T508">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T508/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/BridgeLanglandsGroup" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves equivalence between <code>LocalLanglandsTheory.LanglandsGroup</code> and the Mathlib-free global Langlands datum <code>CompletedLFunctionComparison.Claim</code> encoding local $W_{E_v}\times\mathrm{SU}_2(\mathbb{C})$ embeddings, archimedean Weil groups, completed $L$-functions, and Grand RH.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20 <code>Results</code> theorems (8/8 modules in closure, 89 theorems reached across Langlands group, functoriality, Grand RH, Sato--Tate)</span></div>
+      </article>
+      <article class="topic-card" id="T510">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T510.html"><strong>T510 <code>AutomorphicForms.GeneralLinear.Background</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">13 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">39 files · 821 lines · 152 decls</span>
+            · <a href="topics/T510.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T510">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T510/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/Background" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Defines formal Satake parameter systems <code>Sys k</code>, axiomatic <code>CuspFormTheory</code> and <code>ClosedCuspFamily</code> tensor semirings, biquadratic lifting towers, Asai factors, Satake heights <code>ht</code>, and top-level temperedness/transfer assembly signatures.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: 17 <code>Results</code> theorems (<code>ramanujan_selberg</code>, <code>galois_to_automorphic</code>, <code>automorphic_to_galois</code>, <code>riemann_hypothesis_automorphic_and_sato_tate</code>, etc.); closure: 39/39 modules</span></div>
+      </article>
+      <article class="topic-card" id="T517">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T517.html"><strong>T517 <code>AutomorphicForms.GeneralLinear.BridgeGalois</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">19 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">9 files · 715 lines · 73 decls</span>
+            · <a href="topics/T517.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T517">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T517/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/BridgeGalois" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves equivalence between <code>AlgebraicFormsHaveRepresentations</code> and the Mathlib-free <code>InfinitesimalCharacterComparison.Claim</code> by translating real Fr\&#x27;echet Lie derivatives and Capelli infinitesimal characters across abstract <code>IsAdeles</code>/<code>IsComplex</code> models.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20 <code>Results</code> theorems (9/9 modules in closure, 45 theorems reached; imported directly by <code>Reciprocity.AllWeights</code>, <code>NumberFields</code>, and <code>Results</code>)</span></div>
+      </article>
+      <article class="topic-card" id="T647">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T647.html"><strong>T647 <code>AutomorphicForms.GeneralLinear.ArchimedeanBounds</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">8 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1 files · 38 lines · 11 decls</span>
+            · <a href="topics/T647.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T647">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T647/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/ArchimedeanBounds" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates local archimedean Capelli differential restrictions, Laplace-ODE $L^2$ bounds when half-integer real parts keep roots outside $(0,1/2)$, and iterative $\Delta\sigma=1/(4m^2)$ Whittaker torus-exponent shaving under convolution.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/1 module in closure via <code>TemperedEverywhere</code>, <code>EveryPlace</code>, and <code>Proofs</code>)</span></div>
+      </article>
+      <article class="topic-card" id="T653">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T653.html"><strong>T653 <code>AutomorphicForms.GeneralLinear.FiniteTemperedness</code></strong></a>
+            <span class="badge badge-p1" style="margin-left:0.35rem;">Priority 1</span>
+            <span class="badge badge-ok">10 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1 files · 35 lines · 10 decls</span>
+            · <a href="topics/T653.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T653">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T653/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/FiniteTemperedness" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves $\delta=0$ non-archimedean temperedness at arbitrary bad places $v$: uniform torus recurrences, $|X|&lt;\sqrt{q_v}$ pole-freeness via <code>Rb k 0</code>, Harish-Chandra $\Xi$-bounds <code>XiB</code>, $L^{2+\varepsilon}(\mathrm{SL}_{m+1}(k_v))$, and $\|c\|\le q_v^{i(m+1-i)/2}$ on $U_{v,i}$.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/1 module in closure via <code>TemperedEverywhere</code>, <code>EveryPlace</code>, and <code>Proofs</code>)</span></div>
+      </article>
+    </div>
+
+    <footer class="site-footer">
+
+      AI-written proof walkthroughs by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+      Dedicated to the public domain under <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/LICENSE">CC0 1.0</a>.
+    </footer>
+  </main>
+</body>
+</html>

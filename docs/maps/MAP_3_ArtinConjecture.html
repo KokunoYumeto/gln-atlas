@@ -9,7 +9,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="../assets/app.js"></script>
-  
+
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +21,8 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="../index.html" class="">Overview &amp; 29 Theorems</a>
 <a href="../topics.html" class="">700-Topic Directory</a>
+<a href="../walkthroughs.html" class="">Walkthroughs</a>
+<a href="../sections.html" class="">Section guide</a>
 <a href="../architecture.html" class="">Architecture &amp; 29 Routes</a>
 <a href="../maps/MAP_1_AnabelianGeometry.html" class="">MAP 1</a>
 <a href="../maps/MAP_2_GaussianModel.html" class="">MAP 2</a>
@@ -34,7 +36,7 @@
       </nav>
     </div>
   </header>
-  
+
   <div class="reader-layout">
     <aside class="toc-sidebar" aria-label="Section navigation">
       <div class="toc-title">Contents (111)</div>
@@ -355,6 +357,7 @@
 </ul>
 <p><strong>Results fed.</strong> Supplies Taylor–Wiles auxiliary-prime Selmer annihilation and obstruction killing to <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T076" title="ArtinConjecture.AllFieldsProofs.RankInduction"><code>T076</code></a>, <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T052" title="ArtinConjecture.AllFieldsProofs.EveryField"><code>T052</code></a>, <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T149" title="ArtinConjecture.AllFields.BaseChange"><code>T149</code></a>, and <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField"><code>T011</code></a>, feeding the 23 <code>Results</code> theorems on the Exit EF upward trace (18/26 by import closure).</p>
 <h4 id="T081" class="topic-heading"><a class="topic-pill-inline" href="../maps/MAP_3_ArtinConjecture.html#T081" title="ArtinConjecture.AllFields.Complexes">T081</a> <code>ArtinConjecture.AllFields.Complexes</code> (408 files, 61,766 lines, 7,592 declarations)<a class="heading-anchor" href="#T081" aria-label="Permalink">#</a></h4>
+<p><a href="../topics/T081.html">Read the longer discussion of T081 →</a></p>
 <p><strong>What it builds.</strong> Defines the axiomatic patched-sheet <code>Theory E O</code> over an imaginary quadratic setting <span class="math-inline">$E$</span> at an odd prime <span class="math-inline">$p$</span> (<a class="code-link lean-src-link" href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/AllFields/Complexes/Statement.lean" target="_blank" rel="noopener" title="ArtinConjecture/AllFields/Complexes/Statement.lean"><code>Statement.lean</code></a>), constructs ordinary adelic chain complexes on <span class="math-inline">$\mathrm{GL}_n(\mathbb{A}_K)$</span> (<code>OrdinaryChains</code> 18,932 lines, <code>Boundary</code> 6,856 lines), builds Sczech–Kronecker distributions and Eisenstein cocycle data (<code>KroneckerClass</code> 8,356 lines), and constructs the zeta operator and Katz <span class="math-inline">$p$</span>-adic measure (<code>ZetaOperator</code> 27,215 lines). It proves both uniform framing bounds between rank-<span class="math-inline">$n$</span> and rank-<span class="math-inline">$(n+1)$</span> ordinary complexes (<code>Zeta.framed</code>) and the existence of a standard Kronecker class family over <span class="math-inline">$W(\overline{\mathbb{F}}_p)$</span> (<code>ZetaKatzMeasure.exists_kroneckerClassFamily</code>) whose Selmer determinant matches the Iwasawa <span class="math-inline">$\xi$</span>-element (<code>xi_map</code>).</p>
 <p><strong>Main objects.</strong></p>
 <ul>
@@ -864,6 +867,7 @@
 </ul>
 <p><strong>Results fed.</strong> Largest <span class="math-inline">$p$</span>-adic family engine of Stage 1 and primary input to <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T016" title="ArtinConjecture.SolubleLayers.LinearMethod"><code>T016</code></a> (<code>LinearMethod</code>, 562 edges) and <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T290" title="ArtinConjecture.GaloisFields.Assembly"><code>T290</code></a> (<code>GaloisFields.Assembly</code>, 182 edges) <span class="math-inline">$\to$</span> <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T234" title="ArtinConjecture.SolubleLayers.Complements"><code>T234</code></a> <span class="math-inline">$\to$</span> <a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField"><code>T011</code></a> <span class="math-inline">$\to$</span> Exit EF (23/29 upward trace; 18/26 import closure).</p>
 <h4 id="T024" class="topic-heading"><a class="topic-pill-inline" href="../maps/MAP_3_ArtinConjecture.html#T024" title="ArtinConjecture.GaloisFields.AutomorphicForms">T024</a> <code>ArtinConjecture.GaloisFields.AutomorphicForms</code> (1,806 files, 184,308 lines, 12,983 declarations)<a class="heading-anchor" href="#T024" aria-label="Permalink">#</a></h4>
+<p><a href="../topics/T024.html">Read the longer discussion of T024 →</a></p>
 <p><strong>What it builds.</strong> Develops the analytic, cohomological, and base-change theory of cuspidal and isobaric automorphic forms on <span class="math-inline">$\mathrm{GL}_N$</span> over Galois/CM field towers (<code>FieldTowers.Setting</code>, <code>Tower2</code>). Its subfolders cover weak induction and cyclic/toral base change (<code>WeakInduction</code> 3,940 lines, <code>CyclicDescent</code> 2,761 lines, <code>CyclicBaseChange</code> 2,209 lines, <code>ToralBaseChange</code> 1,803 lines, <code>VirtualRestriction</code> 1,743 lines), harmonic forms, Stokes&#x27;s theorem on locally symmetric quotients, ray-form/theta integrals, and bottom-degree cohomology occurrence (<code>ShuffleProductCycle</code> 3,620 lines, <code>HarmonicCochains</code> 2,480 lines, <code>HarmonicForms</code> 2,280 lines, <code>StokesOnQuotient</code> 2,126 lines, <code>TotallyComplexCohomology</code> 1,942 lines, <code>ThetaConvergence</code> 1,914 lines, <code>ThetaSpectralDecomposition</code> 1,854 lines, <code>RayFormIntegral</code> 1,760 lines), and spectral kernels, Petersson/Whittaker Sobolev norms, Capelli spectral measures, and Galois signs on cohomology (<code>SystemExistence</code> 3,371 lines, <code>Slices</code> 3,350 lines, <code>HalfIntegralShift</code> 3,077 lines, <code>SpectralKernel</code> 2,451 lines, <code>PeterssonProduct</code> 2,326 lines, <code>CapelliSpectralMeasure</code> 2,255 lines, <code>SobolevWhittaker</code> 2,001 lines, <code>SliceSquareIntegrability</code> 1,973 lines, <code>SignLemma</code>).</p>
 <p><strong>Main objects.</strong></p>
 <ul>
@@ -2056,7 +2060,7 @@
 </ul>
 <p><strong>Results fed.</strong> Directly discharges <code>Step12</code> and <code>Step34</code> in <code>EveryField.Automorphy</code> (<a class="code-link topic-ref" href="../maps/MAP_3_ArtinConjecture.html#T011" title="ArtinConjecture.AllFields.EveryField"><code>T011</code></a>) <span class="math-inline">$\to$</span> Exit EF (23/29 upward trace; 18/26 import closure).</p>
       <footer class="site-footer">
-        Generated.
+
         AI-written mathematical map by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>;
         web reader by <code>Gemini 4 Carbon at high effort</code>.
         Dedicated to the public domain under <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/LICENSE">CC0 1.0</a>.

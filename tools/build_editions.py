@@ -8,7 +8,7 @@ Generated.
 Usage:
     python -I -B -X utf8 tools/build_editions.py [--web-only | --tex-only] [--no-pdf]
 
-Automatically picks up all maps/MAP_*.{md,tsv}, optional maps/MAP.md, and optional topics/*.md.
+The website uses the maps, MAP.md, index/sections.md and topics/T*/TOPIC.md with their ROWS.tsv tables.
 Runs at most 1 sequential pdflatex process at BELOW_NORMAL_PRIORITY_CLASS on Windows.
 """
 import argparse
@@ -421,6 +421,52 @@ def find_global_map_path():
     return None
 
 
+def find_sections_guide_path():
+    p = os.path.join(INDEX_DIR, "sections.md")
+    return p if os.path.isfile(p) else None
+
+
+def discover_walkthroughs():
+    """Return sorted list of completed Phase 2 walkthrough dicts from topics/<Txxx>/TOPIC.md (or topics/Txxx.md)."""
+    items = []
+    if not os.path.isdir(TOPICS_WALK_DIR):
+        return items
+    for entry in sorted(os.listdir(TOPICS_WALK_DIR)):
+        sub = os.path.join(TOPICS_WALK_DIR, entry)
+        if os.path.isdir(sub) and re.match(r"^T\d{3}$", entry):
+            md_p = os.path.join(sub, "TOPIC.md")
+            tsv_p = os.path.join(sub, "ROWS.tsv")
+            if os.path.isfile(md_p):
+                rows = []
+                if os.path.isfile(tsv_p):
+                    with open(tsv_p, encoding="utf-8") as fh:
+                        rows = list(csv.DictReader(fh, delimiter="\t"))
+                items.append({
+                    "topic_id": entry,
+                    "md_path": md_p,
+                    "tsv_path": tsv_p if os.path.isfile(tsv_p) else None,
+                    "html_file": f"topics/{entry}.html",
+                    "gh_md": f"topics/{entry}/TOPIC.md",
+                    "gh_tsv": f"topics/{entry}/ROWS.tsv" if os.path.isfile(tsv_p) else "",
+                    "rows": rows,
+                })
+        elif entry.endswith(".md"):
+            m = re.match(r"^(T\d{3})\b", entry)
+            if m:
+                tid = m.group(1)
+                items.append({
+                    "topic_id": tid,
+                    "md_path": os.path.join(TOPICS_WALK_DIR, entry),
+                    "tsv_path": None,
+                    "html_file": f"topics/{entry[:-3]}.html",
+                    "gh_md": f"topics/{entry}",
+                    "gh_tsv": "",
+                    "rows": [],
+                })
+    items.sort(key=lambda x: int(x["topic_id"][1:]))
+    return items
+
+
 def discover_maps():
     """Discover all maps/MAP_*.md (and optional maps/MAP.md) in canonical order."""
     entries = []
@@ -484,12 +530,11 @@ def load_topics_and_maps(map_entries):
                     t["map_html"] = f"{me['html_file']}#{tid}"
                     t["map_base"] = me["base"]
 
-    if os.path.isdir(TOPICS_WALK_DIR):
-        for fn in sorted(os.listdir(TOPICS_WALK_DIR)):
-            if fn.endswith(".md"):
-                m = re.match(r"^(T\d{3})\b", fn)
-                if m and m.group(1) in topics:
-                    topics[m.group(1)]["walkthrough_html"] = f"topics/{fn[:-3]}.html"
+    for wk in discover_walkthroughs():
+        tid = wk["topic_id"]
+        if tid in topics:
+            topics[tid]["walkthrough_html"] = wk["html_file"]
+            topics[tid]["walkthrough_rows"] = len(wk["rows"])
 
     return topics
 
@@ -984,6 +1029,7 @@ def inline_md_to_html(text, current_prefix, current_top_prefixes, topics, valid_
             ltxt = inline_md_to_html(
                 m.group("ltxt"), current_prefix, current_top_prefixes, topics, valid_mods, by_tail1, by_tail2, rel_root
             )
+            ltxt = re.sub(r"</?a\b[^>]*>", "", ltxt)
             lurl = m.group("lurl")
             if lurl.endswith(".md"):
                 lurl = lurl[:-3] + ".html"
@@ -1289,7 +1335,7 @@ STYLE_CSS = """/* Academic Mathematical Typography & Responsive Layout for const
   --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { font-size: 16px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -1327,8 +1373,26 @@ a.code-link:hover code { background: var(--accent-soft); border-bottom-style: so
 }
 
 /* Top Navigation Header */
-.site-header {
-  position: sticky;
+.atlas-start {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.4rem;
+  font: 600 .9rem/1.35 system-ui, sans-serif;
+}
+.atlas-start a {
+  padding: .6rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  background: var(--bg-card);
+}
+.atlas-start a:hover, .atlas-start a:focus-visible { text-decoration: underline; }
+#theorems-navigator, .topic-card, .assembly-step { scroll-margin-top: var(--reader-offset, 8rem); }
+.assembly-step:target, .topic-heading:target {
+  border-inline-start: .22rem solid var(--accent, #248380);
+  padding-inline-start: .65rem;
+}
+.site-header {  position: sticky;
   top: 0;
   z-index: 100;
   background: var(--bg-card);
@@ -1412,9 +1476,9 @@ a.code-link:hover code { background: var(--accent-soft); border-bottom-style: so
 /* Sticky TOC Sidebar */
 .toc-sidebar {
   position: sticky;
-  top: 4.2rem;
+  top: var(--reader-offset, 8rem);
   align-self: start;
-  max-height: calc(100vh - 5.2rem);
+  max-height: calc(100vh - var(--reader-offset, 8rem) - 1rem);
   overflow-y: auto;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1483,7 +1547,7 @@ a.code-link:hover code { background: var(--accent-soft); border-bottom-style: so
 }
 h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor { opacity: 1; }
 .topic-heading {
-  scroll-margin-top: 4.8rem;
+  scroll-margin-top: var(--reader-offset, 8rem);
   padding-top: 0.35rem;
 }
 .math-display {
@@ -1594,7 +1658,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   border-radius: 8px;
   padding: 1.05rem 1.25rem;
   box-shadow: var(--shadow);
-  scroll-margin-top: 4.8rem;
+  scroll-margin-top: var(--reader-offset, 8rem);
 }
 .card-head {
   display: flex;
@@ -1648,7 +1712,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 
 APP_JS = """(function () {
   const root = document.documentElement;
-  const saved = localStorage.getItem('gln_atlas_theme');
+  let saved;
+  try { saved = localStorage.getItem('gln_atlas_theme'); } catch (_) {}
   if (saved === 'dark' || saved === 'light') {
     root.setAttribute('data-theme', saved);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -1656,6 +1721,14 @@ APP_JS = """(function () {
   }
 
   window.addEventListener('DOMContentLoaded', function () {
+    const header = document.querySelector('.site-header');
+    function measureHeader() {
+      const height = header && getComputedStyle(header).position === 'sticky'
+        ? header.getBoundingClientRect().height : 0;
+      root.style.setProperty('--reader-offset', Math.ceil(height + 14) + 'px');
+    }
+    measureHeader();
+    if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
     const btn = document.getElementById('theme-toggle');
     if (btn) {
       const syncLabel = () => {
@@ -1701,6 +1774,28 @@ APP_JS = """(function () {
         }, { rootMargin: '1200px 0px' });
         blocks.forEach(el => obs.observe(el));
       }
+    }
+
+    // Re-align a deep link once the initial math layout and fonts have settled.
+    const arrival = location.hash;
+    let interrupted = false;
+    function cancelAlignment() { interrupted = true; }
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+      window.addEventListener(event, cancelAlignment, {once:true, passive:true});
+    }
+    if (arrival) {
+      const align = () => {
+        if (interrupted || location.hash !== arrival) return;
+        const target = document.getElementById(arrival.slice(1));
+        if (target && target.matches('.topic-heading, .assembly-step')) {
+          measureHeader();
+          target.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      };
+      window.addEventListener('load', () => {
+        align();
+        if (document.fonts) document.fonts.ready.then(align);
+      }, {once:true});
     }
 
     // TOC sidebar live filter + scroll spy
@@ -1782,7 +1877,6 @@ TOPICS_PAGE_JS = """(function () {
     if (params.get('prio')) elPrio.value = params.get('prio');
     if (params.get('result')) elResult.value = params.get('result');
 
-    const UPSTREAM_TREE = elList.dataset.upstreamTree;
 
     function prioBadge(p) {
       if (!p) return '';
@@ -1796,7 +1890,7 @@ TOPICS_PAGE_JS = """(function () {
       const titleLink = t.mapped
         ? '<a href="' + t.map_html + '">' + t.id + ' <code>' + t.prefix + '</code></a>'
         : '<span>' + t.id + ' <code>' + t.prefix + '</code></span>';
-      const upstreamPath = t.prefix === 'Challenge' ? (UPSTREAM_TREE.replace('/tree/', '/blob/') + '/Challenge.lean') : (UPSTREAM_TREE + '/' + t.prefix.replace(/\\./g, '/'));
+      const upstreamPath = t.source_url;
       let body = '';
       if (t.mapped) {
         body += '<div class="topic-desc" style="margin-top:0.45rem;">' + t.desc_html + '</div>';
@@ -1877,6 +1971,7 @@ TOPICS_PAGE_JS = """(function () {
       const res = elResult.value;
       filtered = data.filter(t => {
         if (pref && t.top !== pref) return false;
+        if (st === 'walkthrough' && !t.walk_html) return false;
         if (st === 'mapped' && !t.mapped) return false;
         if (st === 'wip' && t.mapped) return false;
         if (pr && t.prio !== pr) return false;
@@ -1931,6 +2026,12 @@ def html_page_shell(title, body_html, map_entries, rel_root="", active_nav="", e
         ("index", f"{rel_root}index.html", "Overview & 29 Theorems"),
         ("topics", f"{rel_root}topics.html", "700-Topic Directory"),
     ]
+    if os.path.isdir(TOPICS_WALK_DIR) and any(
+            os.path.isfile(os.path.join(TOPICS_WALK_DIR, d, "TOPIC.md"))
+            for d in os.listdir(TOPICS_WALK_DIR)):
+        nav_items.append(("walkthroughs", f"{rel_root}walkthroughs.html", "Walkthroughs"))
+    if find_sections_guide_path():
+        nav_items.append(("sections", f"{rel_root}sections.html", "Section guide"))
     if find_global_map_path():
         nav_items.append(("architecture", f"{rel_root}architecture.html", "Architecture & 29 Routes"))
     for me in map_entries:
@@ -1982,6 +2083,7 @@ def render_markdown_to_html_body(md_text, map_top_prefixes, topics, valid_mods, 
     html_out = []
     used_ids = set()
     current_prefix = ""
+    result_label = ""
 
     for blk in blocks:
         btype = blk["type"]
@@ -1997,6 +2099,7 @@ def render_markdown_to_html_body(md_text, map_top_prefixes, topics, valid_mods, 
                 current_prefix = topics[hid]["prefix"]
             elif m_route:
                 hid = f"route-{m_route.group(2)}"
+                result_label = m_route.group(2)
                 current_prefix = ""
             else:
                 if lvl <= 2:
@@ -2013,11 +2116,17 @@ def render_markdown_to_html_body(md_text, map_top_prefixes, topics, valid_mods, 
             rendered = inline_md_to_html(
                 raw_t, current_prefix, map_top_prefixes, topics, valid_mods, by_tail1, by_tail2, rel_root
             )
-            cls = ' class="topic-heading"' if mt else ' class="topic-heading"'
+            if result_label and raw_t.startswith("(b) Complete Proof Route"):
+                rendered = f'Proof outline for <code>{html.escape(result_label)}</code>'
+            cls = ' class="topic-heading"'
             html_out.append(
                 f'<h{lvl} id="{html.escape(hid)}"{cls}>{rendered}'
                 f'<a class="heading-anchor" href="#{html.escape(hid)}" aria-label="Permalink">#</a></h{lvl}>'
             )
+            if mt and map_top_prefixes:
+                reading = topics.get(mt.group(1), {}).get("walkthrough_html")
+                if reading and lvl >= 2:
+                    html_out.append(f'<p><a href="{rel_root}{html.escape(reading)}">Read the longer discussion of {mt.group(1)} →</a></p>')
             if 2 <= lvl <= 4:
                 toc_lbl = re.sub(r"[`*$]", "", raw_t)
                 if len(toc_lbl) > 78:
@@ -2095,6 +2204,8 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
         full = os.path.join(DOCS_DIR, *rel.split("/"))
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as fh:
+            if rel.endswith(".html"):
+                content = re.sub(r"(?m)^[ \t]+$", "", content)
             fh.write(content.replace("\r\n", "\n").replace("\r", "\n"))
 
     write_doc(".nojekyll", "")
@@ -2147,6 +2258,15 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
                     matched_res.append(rname)
         topic_res_tokens[t["topic_id"]] = matched_res
 
+    # A topic can stand for one .lean file or for a directory, even
+    # when the directory contains only one module. A prefix can be both.
+    def topic_source(t):
+        prefix = t["prefix"]
+        path = prefix.replace(".", "/")
+        if t["files"] == 1 and prefix in valid_mods:
+            return f"{UPSTREAM_BLOB}/{path}.lean"
+        return f"{UPSTREAM_TREE}/{path}"
+
     # Write docs/assets/topics_data.js
     js_records = []
     for t in all_topics:
@@ -2168,6 +2288,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
             "mapped": t["mapped"],
             "prio": t["priority"],
             "map_html": t["map_html"],
+            "source_url": topic_source(t),
             "walk_html": t["walkthrough_html"],
             "desc_html": desc_html,
             "decls_html": decls_html,
@@ -2178,6 +2299,8 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
         })
     write_doc("assets/topics_data.js", "window.GLN_TOPICS_DATA = " + json.dumps(js_records, ensure_ascii=False) + ";\n")
 
+    folder_sections = {}
+    proof_sections = {}
     # 1. Build Map Reader HTML pages (docs/maps/MAP_*.html + optional MAP.html)
     for me in map_entries:
         md_raw = open(os.path.join(MAPS_DIR, me["md_file"]), encoding="utf-8").read()
@@ -2187,6 +2310,14 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
         content_html, toc = render_markdown_to_html_body(
             md_raw, map_tops, topics, valid_mods, by_tail1, by_tail2, rel_root="../"
         )
+        # Each row on the homepage must reach its own section of a shared map.
+        for top in map_tops:
+            destinations = [hid for level, hid, label in toc if level == 2 and
+                            (label.startswith("1. What the folder") if len(map_tops) == 1
+                             else re.search(r"\bFolder " + re.escape(top) + r"\b", label))]
+            if len(destinations) != 1:
+                raise ValueError(f"{top} needs one map heading, found {destinations}")
+            folder_sections[top] = destinations[0]
         toc_items = "\n".join(
             f'<li><a class="toc-lvl-{lvl}" href="#{html.escape(hid)}">{html.escape(lbl)}</a></li>'
             for lvl, hid, lbl in toc
@@ -2203,7 +2334,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
     <main class="reader-content">
       {content_html}
       <footer class="site-footer">
-        Generated.
+
         AI-written mathematical map by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>;
         web reader by <code>Gemini 4 Carbon at high effort</code>.
         Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
@@ -2224,6 +2355,14 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
             content_html, toc = render_markdown_to_html_body(
                 md_raw, [], topics, valid_mods, by_tail1, by_tail2, rel_root=r_root
             )
+            current_result = None
+            for level, hid, label in toc:
+                if level <= 3:
+                    current_result = hid[len("route-Results."):] if hid.startswith("route-Results.") else None
+                if current_result and level == 4 and label.startswith("(b) Complete Proof Route"):
+                    proof_sections[current_result] = hid
+            if set(proof_sections) != set(all_res_names):
+                raise ValueError("Check proof outline headings against the 29 named theorems")
             toc_items = "\n".join(
                 f'<li><a class="toc-lvl-{lvl}" href="#{html.escape(hid)}">{html.escape(lbl)}</a></li>'
                 for lvl, hid, lbl in toc
@@ -2240,7 +2379,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
     <main class="reader-content">
       {content_html}
       <footer class="site-footer">
-        Generated.
+
         AI-written by <code>Gemini 4 Carbon at high effort</code>, synthesizing topic maps by
         <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>;
         web reader by <code>Gemini 4 Carbon at high effort</code>.
@@ -2260,26 +2399,236 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
                 ),
             )
 
-    # Optional topics/*.md walkthrough pages
-    if os.path.isdir(TOPICS_WALK_DIR):
-        for fn in sorted(os.listdir(TOPICS_WALK_DIR)):
-            if fn.endswith(".md"):
-                md_raw = open(os.path.join(TOPICS_WALK_DIR, fn), encoding="utf-8").read()
-                m = re.match(r"^(T\d{3})\b", fn)
-                t_top = [topics[m.group(1)]["top"]] if (m and m.group(1) in topics) else []
-                content_html, toc = render_markdown_to_html_body(
-                    md_raw, t_top, topics, valid_mods, by_tail1, by_tail2, rel_root="../"
-                )
-                toc_items = "\n".join(
-                    f'<li><a class="toc-lvl-{lvl}" href="#{html.escape(hid)}">{html.escape(lbl)}</a></li>'
-                    for lvl, hid, lbl in toc
-                )
-                reader_body = f"""
+    # Section Conjecture 55-Clause Guide (index/sections.md -> docs/sections.html)
+    sections_guide_path = find_sections_guide_path()
+    has_sections_guide = sections_guide_path is not None
+    if has_sections_guide:
+        sec_md_raw = open(sections_guide_path, encoding="utf-8").read()
+        sec_md_web = sec_md_raw.replace("(results_main.tsv)", f"({GITHUB_REPO_URL}/blob/main/index/results_main.tsv)")
+        content_html, toc = render_markdown_to_html_body(
+            sec_md_web, ["AnabelianGeometry", "Results"], topics, valid_mods, by_tail1, by_tail2, rel_root=""
+        )
+        toc_items = "\n".join(
+            f'<li><a class="toc-lvl-{lvl}" href="#{html.escape(hid)}">{html.escape(lbl)}</a></li>'
+            for lvl, hid, lbl in toc
+        )
+        sec_body = f"""
   <div class="reader-layout">
-    <aside class="toc-sidebar"><div class="toc-title">Contents</div><ul class="toc-list">{toc_items}</ul></aside>
-    <main class="reader-content">{content_html}</main>
+    <aside class="toc-sidebar" aria-label="Section navigation">
+      <div class="toc-title">55 Clauses ({len(toc)})</div>
+      <input id="toc-filter" class="toc-filter" type="search" placeholder="Filter clauses or T040...">
+      <ul class="toc-list">
+        {toc_items}
+      </ul>
+    </aside>
+    <main class="reader-content">
+      {content_html}
+      <footer class="site-footer">
+
+        AI-written by <code>Codex (OpenAI GPT-6.3 Astra, Ultra)</code>;
+        web reader by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+        Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
+      </footer>
+    </main>
+  </div>
+"""
+        write_doc(
+            "sections.html",
+            html_page_shell(
+                "Section Conjecture 55-Clause Guide (Result 18)",
+                sec_body,
+                map_entries,
+                rel_root="",
+                active_nav="sections",
+            ),
+        )
+
+    # Web walkthroughs adapted from the reader by Gemini 4 Carbon.
+    # Phase 2 Worked Topic Proof Walkthroughs (topics/<Txxx>/TOPIC.md + ROWS.tsv -> docs/topics/<Txxx>.html + docs/walkthroughs.html)
+    assembly_links = {}
+    walkthroughs = discover_walkthroughs()
+    total_walk_rows = sum(len(wk["rows"]) for wk in walkthroughs)
+    if walkthroughs:
+        walk_cards_html = []
+        for wk in walkthroughs:
+            tid = wk["topic_id"]
+            tinfo = topics.get(tid, {})
+            t_top = [tinfo["top"]] if tinfo.get("top") else []
+            md_raw = open(wk["md_path"], encoding="utf-8").read()
+            content_html, toc = render_markdown_to_html_body(
+                md_raw, t_top, topics, valid_mods, by_tail1, by_tail2, rel_root="../"
+            )
+            proof_headings = [hid for level,hid,label in toc if level == 2 and
+                              label.startswith("4. The proofs, worked through")]
+            proof_href = wk["html_file"] + ("#" + proof_headings[0] if proof_headings else "")
+            read_label = "Read the proof discussion" if proof_headings else "Read the topic"
+            # Target the matching item in T021, not the top of a long survey.
+            if tid == "T021":
+                h = next((hid for level,hid,label in toc if label.startswith("4.7 Final Assembly")), None)
+                if h:
+                    start = content_html.index(f'id="{h}"')
+                    end = content_html.index("<h2 ", start)
+                    assembly = content_html[start:end]
+                    # The source groups the five aliases into a single line after 19.
+                    # Give each its own place and spell out the inputs in Main 288–292.
+                    group = re.search(r" 20--24[.] <code>ramanujan</code>.*?(?=</li>)", assembly)
+                    if group:
+                        expanded = []
+                        for item in RESULTS_29[19:24]:
+                            name = item["name"]
+                            if f"<code>{name}</code>" not in group.group():
+                                raise ValueError(f"Check the T021 entry for {name}")
+                            links = [f'<a href="../architecture.html#{proof_sections[x.removeprefix("Results.")]}"><code>{x}</code></a>'
+                                     for x in item["entrypoints"]]
+                            how = "Uses the proof of " if len(links) == 1 else "Combines the proofs of "
+                            expanded.append(f'<li><code>{name}</code> (<a href="{UPSTREAM_BLOB}/Results/Main.lean#L{item["proof_line"]}">Results.Main:{item["proof_line"]}</a>). {how}' + " and ".join(links) + ".")
+                        assembly = assembly[:group.start()] + "</li>" + "</li>".join(expanded) + assembly[group.end():]
+                    for result in RESULTS_29:
+                        name = result["name"]
+                        marker = f"<li><code>{name}</code>"
+                        if assembly.count(marker) == 1:
+                            anchor = f"assembly-{name}"
+                            assembly = assembly.replace(marker, f'<li id="{anchor}" class="assembly-step"><code>{name}</code>')
+                            assembly_links[name] = proof_href.split("#")[0] + "#" + anchor
+                    content_html = content_html[:start] + assembly + content_html[end:]
+            rows_section_html = ""
+            if wk["rows"]:
+                r_trs = []
+                for rr in wk["rows"]:
+                    mod_line = f"{rr.get('module', '')}:{rr.get('line', '')}".strip(":")
+                    mod_cell = format_code_span_html(
+                        mod_line, tinfo.get("prefix", ""), t_top, topics, valid_mods, by_tail1, by_tail2, "../"
+                    ) if mod_line else ""
+                    stmt_cell = tsv_cell_to_html(rr.get("statement_latex", ""))
+                    src_cell = html.escape(rr.get("known_or_new", ""))
+                    r_trs.append(
+                        f"<tr>"
+                        f"<td><code>{html.escape(rr.get('row_id', ''))}</code></td>"
+                        f"<td><code>{html.escape(rr.get('kind', ''))}</code></td>"
+                        f"<td><code>{html.escape(rr.get('lean_name', ''))}</code><br>{mod_cell}</td>"
+                        f"<td>{stmt_cell}</td>"
+                        f"<td>{src_cell}</td>"
+                        f"</tr>"
+                    )
+                toc.append((2, "statement-rows-table", f"Structured Statement & Source Table ({len(wk['rows'])} rows)"))
+                rows_section_html = f"""
+      <h2 id="statement-rows-table" class="topic-heading">Structured Statement &amp; Literature Table (<code>ROWS.tsv</code>, {len(wk['rows'])} rows)<a class="heading-anchor" href="#statement-rows-table">#</a></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Kind</th>
+              <th>Lean Declaration &amp; Location</th>
+              <th>Mathematical Statement</th>
+              <th>Human Literature / Search Audit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(r_trs)}
+          </tbody>
+        </table>
+      </div>"""
+
+            toc_items = "\n".join(
+                f'<li><a class="toc-lvl-{lvl}" href="#{html.escape(hid)}">{html.escape(lbl)}</a></li>'
+                for lvl, hid, lbl in toc
+            )
+            map_back = f' · <a href="../{html.escape(tinfo["map_html"])}">Topic map →</a>' if tinfo.get("map_html") else ""
+            tsv_ext = f' · <a href="{GITHUB_REPO_URL}/blob/main/{html.escape(wk["gh_tsv"])}" target="_blank" rel="noopener">ROWS.tsv ({len(wk["rows"])} rows) ↗</a>' if wk["gh_tsv"] else ""
+            top_banner = (
+                f'<div class="hero-meta" style="margin-bottom:1rem;padding-bottom:0.65rem;border-bottom:1px solid var(--border);">'
+                f'<a href="../walkthroughs.html"><strong>← All walkthroughs ({len(walkthroughs)} / {total_topics})</strong></a>'
+                f'{map_back}'
+                f' · <a href="{GITHUB_REPO_URL}/blob/main/{html.escape(wk["gh_md"])}" target="_blank" rel="noopener">TOPIC.md ↗</a>'
+                f'{tsv_ext}'
+                f"</div>"
+            )
+            reader_body = f"""
+  <div class="reader-layout">
+    <aside class="toc-sidebar" aria-label="Section navigation">
+      <div class="toc-title">Contents ({len(toc)})</div>
+      <input id="toc-filter" class="toc-filter" type="search" placeholder="Filter definitions, theorems, proofs...">
+      <ul class="toc-list">
+        {toc_items}
+      </ul>
+    </aside>
+    <main class="reader-content">
+      {top_banner}
+      {content_html}
+      {rows_section_html}
+      <footer class="site-footer">
+
+        AI-written proof walkthrough and literature discussion by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+        Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
+      </footer>
+    </main>
   </div>"""
-                write_doc(f"topics/{fn[:-3]}.html", html_page_shell(fn[:-3], reader_body, map_entries, rel_root="../"))
+            write_doc(
+                wk["html_file"],
+                html_page_shell(
+                    f"{tid} Proof Walkthrough ({tinfo.get('prefix', tid)})",
+                    reader_body,
+                    map_entries,
+                    rel_root="../",
+                    active_nav="walkthroughs",
+                ),
+            )
+
+            pref_str = tinfo.get("prefix", tid)
+            upstream_p = topic_source(tinfo)
+            walk_cards_html.append(f"""
+      <article class="topic-card" id="{html.escape(tid)}">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="{html.escape(wk['html_file'])}"><strong>{html.escape(tid)} <code>{html.escape(pref_str)}</code></strong></a>
+            <span class="badge badge-p{html.escape(tinfo.get('priority', '1') or '1')}" style="margin-left:0.35rem;">Priority {html.escape(tinfo.get('priority', '1') or '1')}</span>
+            <span class="badge badge-ok">{len(wk['rows'])} entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">{tinfo.get('files', 0):,} files · {tinfo.get('lines', 0):,} lines · {tinfo.get('decls', 0):,} decls</span>
+            · <a href="{html.escape(proof_href)}"><strong>{read_label} →</strong></a>
+            {f'· <a href="{html.escape(tinfo["map_html"])}">Map summary</a>' if tinfo.get('map_html') else ''}
+            {f'· <a href="{GITHUB_REPO_URL}/blob/main/{html.escape(wk["gh_tsv"])}" target="_blank" rel="noopener">ROWS.tsv ↗</a>' if wk['gh_tsv'] else ''}
+            · <a href="{html.escape(upstream_p)}" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">{tsv_cell_to_html(tinfo.get('description', ''))}</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>{tsv_cell_to_html(tinfo.get('results_fed', ''))}</span></div>
+      </article>""")
+
+        walk_dir_body = f"""
+  <main class="page-wrap">
+    <section class="hero-box">
+      <h1>Proof walkthroughs</h1>
+      <p>These longer readings cover <strong>{len(walkthroughs)} of {total_topics}</strong> topics.
+      Choose a title for its definitions and statements, or go straight to the proof discussion.
+      The accompanying tables contain {total_walk_rows} rows of definitions, statements and references.</p>
+      <p><a href="architecture.html">Overview and theorem outlines</a> ·
+        <a href="topics.html">All topics</a> ·
+        <a href="{GITHUB_REPO_URL}/tree/main/topics">Latest reading files on GitHub ↗</a></p>
+    </section>
+
+    <div class="results-grid">
+      {"".join(walk_cards_html)}
+    </div>
+
+    <footer class="site-footer">
+
+      AI-written proof walkthroughs by <code>Gemini 4 Carbon (Google DeepMind) at high effort</code>.
+      Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
+    </footer>
+  </main>"""
+        write_doc(
+            "walkthroughs.html",
+            html_page_shell(
+                f"Worked Proof Walkthroughs ({len(walkthroughs)} / {total_topics})",
+                walk_dir_body,
+                map_entries,
+                rel_root="",
+                active_nav="walkthroughs",
+            ),
+        )
 
     # 2. Build docs/topics.html (700-Topic Interactive Directory)
     prefix_opts = "\n".join(
@@ -2311,6 +2660,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
       <select id="f-status" aria-label="Filter by status">
         <option value="">All statuses ({total_topics})</option>
         <option value="mapped">Mapped ({mapped_topics})</option>
+        <option value="walkthrough">With a walkthrough ({len(walkthroughs)})</option>
         <option value="wip">In progress ({total_topics - mapped_topics})</option>
       </select>
       <select id="f-prio" aria-label="Filter by priority">
@@ -2330,7 +2680,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
     <div id="dir-list" class="results-grid" data-upstream-tree="{UPSTREAM_TREE}"></div>
 
     <footer class="site-footer">
-      Generated.
+
       Dedicated to the public domain under <a href="{GITHUB_REPO_URL}/blob/main/LICENSE">CC0 1.0</a>.
     </footer>
   </main>
@@ -2351,7 +2701,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
     prefix_rows_html = []
     for top, info in sorted(by_top.items(), key=lambda kv: -kv[1]["lines"]):
         if info["mapped"] == info["topics"] and info["map_html"]:
-            st_cell = f'<span class="badge badge-ok">Complete</span> · <a href="{html.escape(info["map_html"])}">Read map →</a>'
+            st_cell = f'<span class="badge badge-ok">Mapped</span> · <a href="{html.escape(info["map_html"])}#{html.escape(folder_sections[top])}">Read map →</a>'
         elif info["mapped"] > 0:
             st_cell = f'<span class="badge badge-wip">{info["mapped"]}/{info["topics"]} mapped</span>'
         else:
@@ -2410,15 +2760,24 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
                 for label, first, last in r["definitions"]
             )
             if rname == "section_conjecture_theorem":
-                links += f' · <a href="{GITHUB_REPO_URL}/blob/main/index/sections.md">All 55 clauses and their proof references</a>'
+                links += f' · <a href="sections.html">All 55 clauses and their proof references</a>'
             definitions = f'<div class="card-meta-row"><strong>Definitions in Challenge.lean</strong> {links}</div>'
 
         route_link_html = (
-            f'<a href="architecture.html#route-Results.{html.escape(rname)}"><strong>Proof route (§3.{r["num"]}) →</strong></a>\n            '
+            f'<a href="architecture.html#{html.escape(proof_sections[rname])}"><strong>Proof outline (§3.{r["num"]}b) →</strong></a>'
+            f' <a href="architecture.html#route-Results.{html.escape(rname)}">Statement and definitions</a>\n            '
             if has_global_map
             else ""
         )
 
+        summary_html = r["summary"]
+        if r["category"] == "Composite Alias Theorems":
+            summary_html = summary_html.replace("`type_of%`", "<code>type_of%</code>")
+            for link in r["entrypoints"]:
+                dest = proof_sections[link.removeprefix("Results.")]
+                summary_html = summary_html.replace(f"`{link}`", f'<a href="architecture.html#{dest}"><code>{link}</code></a>')
+        if rname in assembly_links:
+            route_link_html += f' <a href="{html.escape(assembly_links[rname])}">How the proof is assembled</a> '
         result_cards_html.append(f"""
       <article class="result-card" id="Results.{html.escape(rname)}" data-cat="{html.escape(r['category'])}">
         <div class="card-head">
@@ -2429,15 +2788,15 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
           </div>
           <div class="card-links">
             {route_link_html}<a href="{html.escape(ch_url)}" target="_blank" rel="noopener"><code>Challenge:{r['challenge_line']}</code> ↗</a>
-            <a href="{html.escape(pr_url)}" target="_blank" rel="noopener"><code>{html.escape(r['proof_module'])}:{r['proof_line']}</code> ↗</a>
-            <a href="{challenge_audit_href}">T110 Audit</a>
-            <a href="{results_audit_href}">T021 Audit</a>
+            <a href="{html.escape(pr_url)}" target="_blank" rel="noopener">Lean proof · <code>{html.escape(r['proof_module'])}:{r['proof_line']}</code> ↗</a>
+            <a href="{challenge_audit_href}">Challenge map</a>
+            <a href="{results_audit_href}">Results map</a>
             <a href="topics.html?result={html.escape(rname)}">Feeding topics →</a>
           </div>
         </div>
-        <div>{r['summary']}</div>{definitions}
-        <div class="card-meta-row"><strong>Proof entrypoints:</strong> {entry_codes}</div>
-        <div class="card-meta-row"><strong>Mapped/key topics:</strong> {" ".join(topic_pills)}{more_html}</div>
+        <div>{summary_html}</div>{definitions}
+        <div class="card-meta-row"><strong>Proof references</strong> · {entry_codes}</div>
+        <div class="card-meta-row"><strong>Related topics</strong> · {" ".join(topic_pills)}{more_html}</div>
       </article>""")
 
     map_cards_rows = []
@@ -2473,9 +2832,9 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
         )
 
     open_work_html = (
-        '<strong>Coverage &amp; Phase 2 status:</strong> All <code>700 / 700</code> topics across all <code>16</code> top-level prefixes '
+        '<strong>Coverage</strong> · All <code>700 / 700</code> topics across all <code>16</code> top-level prefixes '
         '(<code>18,331,644</code> indexed lines, <code>100.0%</code>) and end-to-end proof routes for all <code>29</code> <code>Results.*</code> '
-        'challenge theorems (<a href="architecture.html"><code>MAP.md</code></a>) are mapped; Phase 2 step-by-step per-topic proof walkthroughs are in progress.'
+        'challenge theorems (<a href="architecture.html"><code>MAP.md</code></a>) are mapped. See the <a href="walkthroughs.html">longer readings available so far</a>.'
         if mapped_topics == total_topics
         else '<strong>Open work:</strong> <code>AnabelianGeometry</code> (<code>292</code> topics, <code>4,246,609</code> indexed lines), global synthesis <code>MAP.md</code>, and per-topic walkthroughs are in progress.'
     )
@@ -2485,11 +2844,21 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
     <section class="hero-box">
       <h1>Mathematical Topic Atlas of <code>constantterm/gln</code></h1>
       <p style="margin:0.5rem 0 0.9rem;">
-        Structured topic map, classical definition comparisons, main theorem statements in prose and LaTeX, and cross-folder proof routes for the
-        18.16M-line Lean 4 repository <a href="https://github.com/constantterm/gln/tree/{UPSTREAM_COMMIT}" target="_blank" rel="noopener"><code>constantterm/gln</code></a>
-        (commit <code>{UPSTREAM_COMMIT[:12]}</code>, Lean v4.34.1, Mathlib v4.34.1; independent kernel-verification page by Andrew V. Sutherland at
-        <a href="{SUTHERLAND_URL}" target="_blank" rel="noopener"><code>math.mit.edu/~drew/gln/</code></a>).
+        Follow a theorem from its statement to a proof outline and the original Lean proof.
+        Each of the 700 topics has a map entry. Longer readings are available for selected topics.
+        The source is <a href="https://github.com/constantterm/gln/tree/{UPSTREAM_COMMIT}"><code>constantterm/gln</code></a>
+        at <code>{UPSTREAM_COMMIT[:12]}</code> (Lean and Mathlib v4.34.1).
+        See <a href="{SUTHERLAND_URL}">Andrew V. Sutherland’s verification records</a> for independent kernel checks.
       </p>
+      <nav class="atlas-start" aria-label="Start reading">
+        <a href="architecture.html">Read the atlas</a>
+        <a href="#theorems-navigator">Find a theorem</a>
+        <a href="topics.html">Search topics</a>
+        <a href="walkthroughs.html">Proof walkthroughs ({len(walkthroughs)})</a>
+        <a href="sections.html">Section guide</a>
+        <a href="{PDF_DOWNLOAD_URL}">Download the PDF</a>
+        <a href="{GITHUB_REPO_URL}/tree/main/index">Data and indexes ↗</a>
+      </nav>
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-val">{mapped_topics:,} / {total_topics:,}</div>
@@ -2523,7 +2892,7 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
         <code>constantterm/gln</code> at commit <code>{UPSTREAM_COMMIT[:12]}</code>. For a linear printable book containing the global architecture, all 29 proof routes, all six topic-map chapters (<code>700 / 700</code> topics), and the 700-topic directory,
         download <a href="{PDF_DOWNLOAD_URL}"><strong><code>constantterm-gln-atlas.pdf</code></strong></a>
         (editable LaTeX source in <a href="{GITHUB_REPO_URL}/blob/main/tex/constantterm-gln-atlas.tex" target="_blank" rel="noopener"><code>tex/constantterm-gln-atlas.tex</code></a>).
-        For <a href="#Results.section_conjecture_theorem">result 18</a>, read the <a href="{GITHUB_REPO_URL}/blob/main/index/sections.md">section guide</a> alongside the print edition. The 57 references in the proof serve 55 clauses. The Ihara argument uses T074. In the spectral decomposition and multiplicity-one statements the weight grows with the pro-<em>p</em> group fixed.
+        For <a href="#Results.section_conjecture_theorem">result 18</a>, read the <a href="sections.html">section guide</a> alongside the print edition. The 57 references in the proof serve 55 clauses. The Ihara argument uses T074. In the spectral decomposition and multiplicity-one statements the weight grows with the pro-<em>p</em> group fixed.
         Start with <a href="architecture.html"><strong><code>MAP.md</code> (Architecture &amp; 29 Routes)</strong></a>,
         <a href="{challenge_audit_href}"><strong><code>T110 Challenge</code></strong></a>, and
         <a href="{results_audit_href}"><strong><code>T021 Results</code></strong></a> for an immediate audit of the 29 target statements and top-level proofs.
@@ -2594,9 +2963,9 @@ def build_web_site(map_entries, topics, valid_mods, by_tail1, by_tail2):
 
     <section class="site-footer">
       <h3 style="color:var(--fg);margin-top:0;">Credits, Provenance, and Rights</h3>
-      
+
       <ul>
-        <li>AI-produced corrections to the proof index, results 7 and 18 and the file counts by Codex (OpenAI GPT-6.3 Astra, Ultra).</li>
+        <li>AI-produced theorem index, section guide, web navigation and corrections to results 7 and 18 and the file counts by Codex (OpenAI GPT-6.3 Astra, Ultra).</li>
         <li><strong>Static indexing and declaration-inspection tools</strong> (<code>tools/gln_index.py</code>, <code>tools/show.py</code>): AI-created by <code>Claude Opus 5.5 (Anthropic) at effort max</code>; CLI portability adaptations by <code>Gemini 4 Carbon at high effort</code>.</li>
         <li><strong>Mathematical topic maps and TSV tables</strong> (<code>maps/</code>): AI-written by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>.</li>
         <li><strong>Global architecture and 29-theorem proof-route synthesis</strong> (<a href="architecture.html"><code>MAP.md</code></a>): AI-written by <code>Gemini 4 Carbon at high effort</code>, synthesizing topic maps by <code>Claude Opus 5.5 (Anthropic) at effort high</code> and <code>Gemini 4 Carbon at high effort</code>.</li>
@@ -2993,7 +3362,7 @@ not perform an independent Lean kernel check itself.
 \textbf{{Generated.}}\\[4pt]
 \textbf{{AI authorship and provenance:}}
 \begin{{itemize}}[topsep=2pt,itemsep=1pt,leftmargin=1.3em]
-  \item AI-produced corrections to the proof index, results 7 and 18 and the file counts by Codex (OpenAI GPT-6.3 Astra, Ultra).
+  \item Theorem index, section guide, web navigation and corrections to results 7 and 18 and the file counts by Codex (OpenAI GPT-6.3 Astra, Ultra).
   \item Static indexing and declaration-inspection tools (\texttt{{tools/gln\_index.py}}, \texttt{{tools/show.py}}): AI-created by \texttt{{Claude Opus 5.5 (Anthropic) at effort max}}; CLI adaptations by \texttt{{Gemini 4 Carbon at high effort}}.
   \item Mathematical topic maps and definition/theorem audits (\texttt{{MAP\_1}}--\texttt{{MAP\_6}}): AI-written by \texttt{{Claude Opus 5.5 (Anthropic) at effort high}} and \texttt{{Gemini 4 Carbon at high effort}}.
   \item Global architecture and 29-theorem proof-route synthesis (\texttt{{MAP.md}}): AI-written by \texttt{{Gemini 4 Carbon at high effort}}, synthesizing topic maps by \texttt{{Claude Opus 5.5 (Anthropic) at effort high}} and \texttt{{Gemini 4 Carbon at high effort}}.
