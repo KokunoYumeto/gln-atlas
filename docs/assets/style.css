@@ -156,6 +156,8 @@ a.code-link:hover code { background: var(--accent-soft); border-bottom-style: so
 @media (max-width: 980px) {
   .reader-layout { grid-template-columns: 1fr; }
   .toc-sidebar { position: static !important; max-height: 300px !important; }
+  /* in a narrow window the menu wraps onto several lines; a sticky header would cover the page and take its clicks */
+  .site-header { position: static; }
 }
 
 /* Sticky TOC Sidebar */
