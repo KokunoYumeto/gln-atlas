@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Worked Proof Walkthroughs (104 / 700) — constantterm/gln Mathematical Atlas</title>
+  <title>Worked Proof Walkthroughs (126 / 700) — constantterm/gln Mathematical Atlas</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -40,9 +40,9 @@
   <main class="page-wrap">
     <section class="hero-box">
       <h1>Proof walkthroughs</h1>
-      <p>These longer readings cover <strong>104 of 700</strong> topics.
+      <p>These longer readings cover <strong>126 of 700</strong> topics.
       Choose a title for its definitions and statements, or go straight to the proof discussion.
-      The accompanying tables contain 1287 rows of definitions, statements and references.</p>
+      The accompanying tables contain 1436 rows of definitions, statements and references.</p>
       <p><a href="architecture.html">Overview and theorem outlines</a> ·
         <a href="topics.html">All topics</a> ·
         <a href="https://github.com/KokunoYumeto/gln-atlas/tree/main/topics">Latest reading files on GitHub ↗</a></p>
@@ -410,6 +410,24 @@
         <div style="margin-top:0.4rem;">Realizes regular algebraic cuspidal representations of $\mathrm{GL}_N(\mathbb{A}_E)$ over totally complex fields in bottom-degree coefficient cohomology with vanishing below bottom degree, and proves the Rankin--Selberg and conductor clauses wired into <code>EF.Top.a01</code>.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>Feeds T016 and directly wires X.A12.* into T011 (EF.Top.a01) -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
       </article>
+      <article class="topic-card" id="T089">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T089.html"><strong>T089 <code>AnabelianGeometry.Foundations.LFunctions</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">11 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">527 files · 49,699 lines · 3,240 decls</span>
+            · <a href="topics/T089.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T089">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T089/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/Foundations/LFunctions" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Develops algebraic, $l$-adic, and $p$-adic $L$-functions of global function fields $K/\mathbb{F}_q$ ($\mathrm{char}(K) = p$), proving curve zeta rationality, Hecke Gauss-sum and Artin-induced functional equations, $\mathrm{GL}_{k+1}(\mathbb{A}_K)$ Godement--Jacquet convolution symmetry, Rankin--Selberg zero/pole bounds ($\lvert b \rvert &lt; q$ vs.\ $\lvert b \rvert = q$) via positive-definite power sums, Dwork slope and unit-root factorizations, mod-$l$ $S$-unit Kummer $L$-polynomial divisibility, and Fox-calculus group-ring determinant top-term formulas.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 5/14, Tower 14/21]</span></div>
+      </article>
       <article class="topic-card" id="T095">
         <div class="card-head">
           <div class="card-title">
@@ -626,6 +644,24 @@
         <div style="margin-top:0.4rem;">Proves the Witt-vector Lefschetz fixed-point congruence <code>Tr.TraceOperator.congruence</code> for odd primes $p$ and deduces Part II of the patched sheet theory (<code>Theory.ComplexesTheorems.partII : BaseChangeTheorems</code>) controlling sheets under cyclic $p$-power base change.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>Supplies TraceOperator.congruence and partII to T125/T335 -&gt; T011 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
       </article>
+      <article class="topic-card" id="T152">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T152.html"><strong>T152 <code>ArtinConjecture.GaloisFields.Analysis</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">8 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">193 files · 22,295 lines · 1,501 decls</span>
+            · <a href="topics/T152.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T152">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T152/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/GaloisFields/Analysis" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves polynomial cone-growth bounds for Koszul--Vinberg segment Poincare-lemma homotopies on positive-definite Hermitian cones, Hermitian kernel bounds, Whitney forms, and Gallagher/Landau/contour estimates.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Feeds T137, T023, T024, T290 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
+      </article>
       <article class="topic-card" id="T157">
         <div class="card-head">
           <div class="card-title">
@@ -716,6 +752,24 @@
         <div style="margin-top:0.4rem;">Proves central-translate $p$-adic unit-distribution twisting of $\mathrm{GL}_N$ measures by topologically unipotent characters, stage Fourier--Riemann grid-sum identities, $\kappa$-uniqueness, and compactly induced Iwahori Hecke eigenvalues.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>Directly backs EveryField.Operators in T011 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
       </article>
+      <article class="topic-card" id="T188">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T188.html"><strong>T188 <code>AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">9 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">138 files · 16,601 lines · 1,246 decls</span>
+            · <a href="topics/T188.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T188">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T188/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPGrothendieckConjecture/MarkedExtensions" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Constructs iterated moving-cusp configuration-space towers of marked pro-$p$ surface extensions, proving their existence to all heights, uniqueness, and $S_{r+1}$ coordinate-permutation symmetry under Zariski-dense $\operatorname{Sp}_{2g}(\mathbb{Q}_p)$ monodromy ($p \neq 2$), together with Weil-purity cocycle bounds on unipotent character layers and positive-characteristic $\mathbb{F}_l(t)$ dense-monodromy examples.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 9/12, Forms 1/6, ProP 5/14, Tower 14/21]</span></div>
+      </article>
       <article class="topic-card" id="T189">
         <div class="card-head">
           <div class="card-title">
@@ -752,6 +806,24 @@
         <div style="margin-top:0.4rem;">Constructs the universal absolute Galois cover $N : \mathrm{Cover}\;\Theta\;Z$ of the continuous-rank field of integers $\Theta.\mathrm{field}$, proves model-independence (<code>SameGroup</code>) and existence of index-$[E:\mathbb{Q}]$ label subgroups <code>Labels N E</code> for every number field $E$, and shows that every <code>Equipped L</code> world represents motives, Hecke characters, $\mathrm{GL}_2$ cusp forms, degree-$3$ division-algebra Steinberg forms, and rank-$3$ transfers (<code>CarriesAll</code>, <code>TensorProductRiemannHypothesis</code>).</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: cusp_forms_equiv_irreducible_representations (statement and proof via covers); closure: 24/29 (all except arthurForm, genericTempered, p_curvature_theorem, periodRings, points_are_zeros_definition)</span></div>
       </article>
+      <article class="topic-card" id="T199">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T199.html"><strong>T199 <code>ArtinConjecture.GaloisFields.RepresentationTheory</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">126 files · 15,843 lines · 1,125 decls</span>
+            · <a href="topics/T199.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_3_ArtinConjecture.html#T199">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T199/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/ArtinConjecture/GaloisFields/RepresentationTheory" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves Brauer&#x27;s induction theorem for finite-group characters into nilpotent monomial spans, constructs algebraic $\mathrm{GL}_N$ Weyl-module lattices, and bounds local polynomial factor means.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>Feeds T023, T290, T024, T016 -&gt; Exit EF (23/29 upward trace; 18/26 import closure)</span></div>
+      </article>
       <article class="topic-card" id="T205">
         <div class="card-head">
           <div class="card-title">
@@ -787,6 +859,24 @@
         </div>
         <div style="margin-top:0.4rem;">Constructs flat projective integral normalization towers of unitary PEL Shimura varieties, spreads out cusp-vanishing analytic sections of $\omega^{\otimes m}$ to prove affineness and lower-degree torsion vanishing on finite etale covers of the ordinary locus without toroidal compactifications, and builds smooth pro-etale test charts.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20+ <code>Results</code> theorems (17/17 modules in closure, 627 theorems reached)</span></div>
+      </article>
+      <article class="topic-card" id="T218">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T218.html"><strong>T218 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.TransportRankOne</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">9 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">186 files · 14,184 lines · 1,033 decls</span>
+            · <a href="topics/T218.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T218">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T218/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/TransportRankOne" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves open-polydisc $\mu_{p^\infty}^h$-shift invariance, Fox--Sen symmetry transport, flat logarithmic connection extraction ruling out universal unramified weight-$1$ norms, cofinality of full levels, and rank-one period-matrix factorization via Heisenberg-cover Weyl shift operators and cup-product $2$-coboundaries.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
       </article>
       <article class="topic-card" id="T219">
         <div class="card-head">
@@ -841,6 +931,24 @@
         </div>
         <div style="margin-top:0.4rem;">Upgrades local nodal graph-of-groups rigidity, edge-thickness Kummer $1$-cocycles, the nodal Isom theorem, and converse realization over open subgroups of $G_{\mathbb{Q}_p}$ ($p \neq 2$) from pro-$p$ groups and $\mathbb{Z}_p$ to full profinite surface groups $\widehat{\Pi}_{g,n}$ and profinite integers $\widehat{\mathbb{Z}}$.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 10/12, Forms 1/6, ProP 10/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T240">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T240.html"><strong>T240 <code>GaussianModel.SteinbergForms.Minors</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">8 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">90 files · 12,469 lines · 1,471 decls</span>
+            · <a href="topics/T240.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T240">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T240/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/SteinbergForms/Minors" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Approximates level-invariant integrable tests on <code>LeafGroup</code> by finite-rank smeared kernels (<code>exists_isFinite_symm</code>) and combines Drinfeld half-space Chern-class graph identities (<code>Germ.Meets.chern</code>) with flat multi-twig Koszul star-tree resolutions (<code>Flat.Main.flat</code>) to prove <code>Descent.FiniteRank</code> on apt lamination varieties (<code>IsApt.finiteRank</code>)</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
       </article>
       <article class="topic-card" id="T246">
         <div class="card-head">
@@ -1094,6 +1202,42 @@
         <div style="margin-top:0.4rem;">Proves Pop-style birational anabelian reconstruction in any positive transcendence degree over height-$1$ Galois-or-finite $\mathbb{Q}$- and infinite $\mathbb{Q}_p$-towers ($p \neq 2$) via $\mathbb{Q}_l$-Kummer characters and pro-$l$ valuation frames, together with unique reconstruction of the maximal unramified covering field of Belyi-type and $\overline{\mathbb{Q}}$-modeled hyperbolic curves over arbitrary finite-height $\mathbb{Q}$- and $\mathbb{Q}_p$-towers.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 8/14, Tower 14/21]</span></div>
       </article>
+      <article class="topic-card" id="T317">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T317.html"><strong>T317 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.TowersToLine</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">8 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">86 files · 7,504 lines · 383 decls</span>
+            · <a href="topics/T317.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T317">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T317/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowersToLine" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Connects Gauss-field differential eigensection classes on punctured genus-$0$ pro-$p$ surface groups ($n \ge 3$) to branched function-field towers over $\mathbb{P}^1_{\overline{\mathbb{Q}}_p}$ via ultrafilter hyperplane-section limits (<code>keyStatement_holds</code>) and multiplicity-one cusp classes (<code>cuspClassMultiplicityOne_holds</code>), proving tower uniqueness at cusps (<code>towersAtCuspProperties_holds</code>) and <code>cuspSectionTheoremReduction_holds</code>.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T328">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T328.html"><strong>T328 <code>GaussianModel.FormsAsCovers.Sheaf</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">6 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">48 files · 6,505 lines · 707 decls</span>
+            · <a href="topics/T328.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T328">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T328/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/FormsAsCovers/Sheaf" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Builds bounded free-complex derived localizations (<code>FreeComplex2</code>), Rees sequence-ring graph witnesses (<code>Grows.hasGraphs</code>), multiplicative excess-drop zero estimates (<code>ZeroEstimate.exists_sees</code>), and off-frame polynomial pigeonhole matchings on pad limits</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
+      </article>
       <article class="topic-card" id="T337">
         <div class="card-head">
           <div class="card-title">
@@ -1148,6 +1292,24 @@
         <div style="margin-top:0.4rem;">Proves Kuga&#x27;s Laplacian--Casimir formula and Clozel&#x27;s cohomological infinity-type identification for $\mathrm{GL}_N(\mathbb{C})$ at complex places, together with Siegel affine coordinates and Petersson strip-growth bounds on $\mathrm{U}(r,r)$ tube domains.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 20+ <code>Results</code> theorems (9/9 modules in closure, 318 theorems reached)</span></div>
       </article>
+      <article class="topic-card" id="T349">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T349.html"><strong>T349 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">54 files · 5,501 lines · 332 decls</span>
+            · <a href="topics/T349.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T349">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T349/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/InertiaProjectivity" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves for every prime $p$ that open subgroups of $p$-adic inertia $I_{\mathbb{Q}_p}$ are pro-$p$ projective (<code>inertiaProjectiveProP_holds</code>) via Kummer norm surjectivity and $H^2$ vanishing over discretely valued fixed fields, and deduces cusp-fixing inertia sections, section independence of Hodge--Tate weights, free rank-$2g$ pro-$p$ cover lifting (<code>special_lift_exists</code>), and the closed-surface trace formula $\mathrm{Tr}(f(\Theta)c_d) = f(0) + f(1)$.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
       <article class="topic-card" id="T354">
         <div class="card-head">
           <div class="card-title">
@@ -1183,6 +1345,24 @@
         </div>
         <div style="margin-top:0.4rem;">Proves for $p \neq 2$ that $\{0,1\}$ abelian Hodge--Tate weights plus a single cusp-stabilizing inertia section (<code>AtCusp</code>) on a marked punctured pro-$p$ surface group imply full arbitrary-depth Hodge--Tate decomposition (<code>conditionDOfWAtCusps_holds</code> : <code>ConditionDOfWAtCusps</code>, <code>DepthAll</code>), via truncated noncommutative Magnus derivations, $p$-adic logarithm weight projectors, and pro-$p$ graph-of-groups gauge trivialization.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T380">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T380.html"><strong>T380 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">10 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">56 files · 4,133 lines · 230 decls</span>
+            · <a href="topics/T380.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T380">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T380/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/FirstOrderJets" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Develops $\{0,1\}$-bidegree polynomial-difference frames (<code>frameExists_holds</code>), directional Sen-operator Leibniz rules, $1$-relator surface cup-product nilpotent-Jordan elimination (<code>nilpotentPartMapsToPrincipal_of_cupProductPerfect</code>), and $p^k$-level norm-gain induction steps (<code>firstOrderJetsGiveAllJets_of_steps</code>) toward lifting first-order jet Hodge--Tateness (<code>J1</code>) on closed pro-$p$ surface groups ($p \neq 2$) to all metabelian jets.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 9/12, Forms 0/6, ProP 7/14, Tower 14/21]</span></div>
       </article>
       <article class="topic-card" id="T383">
         <div class="card-head">
@@ -1308,6 +1488,60 @@
           </div>
         </div>
         <div style="margin-top:0.4rem;">Encodes families, Hurwitz cover sets, and ultraproduct limits of $n$-pointed genus-$g$ curves without schemes or stacks $\mathcal{M}_{g,n}$ via canonical Weierstrass pole-number bases ($n \ge 2g + 2$), Chow-form coordinate polynomials <code>IsChowFormCode</code> for added markings, finite $l$-group Hurwitz cover sets with weighted Frobenius orbit Euler products, Frattini level-quotient kernels, and constant-field Frobenius divisibility.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 5/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T421">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T421.html"><strong>T421 <code>GaussianModel.SteinbergForms.Unitary</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">5 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">22 files · 2,853 lines · 412 decls</span>
+            · <a href="topics/T421.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_2_GaussianModel.html#T421">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T421/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/SteinbergForms/Unitary" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves positive-degree acyclicity of $q$-weighted Clifford--Garland--Koszul chain complexes on Bruhat--Tits building simplices (<code>IsHecke.acyclic</code>) and constructs balanced exterior-form expansions of finite-rank mean-zero leaf-group kernels (<code>nonempty_expansion</code>)</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
+      </article>
+      <article class="topic-card" id="T430">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T430.html"><strong>T430 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.WeightMultiplicities</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">34 files · 2,570 lines · 124 decls</span>
+            · <a href="topics/T430.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T430">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T430/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/WeightMultiplicities" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves uniform Sen weight-$0$ multiplicity positivity $s(0) \ge 1$ on closed pro-$p$ surface groups (forcing $\{0, 1\}$ weights in genus $2$ without stable procyclic classes), Mayer--Vietoris weight gluing across pro-$p$ surface graphs, and $n \ge 3$ cusp-character weight defect formulas.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T432">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T432.html"><strong>T432 <code>AnabelianGeometry.ProPGrothendieckConjecture.Reductions</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">60 files · 2,519 lines · 440 decls</span>
+            · <a href="topics/T432.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T432">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T432/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPGrothendieckConjecture/Reductions" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Combines three reduction pipelines: complex-torus $\Theta$-immersion algebraicity and $A_{\mathrm{inf}}$-period local-to-global comparison of $2$-dimensional $p$-adic Galois planes over odd-degree totally real fields via RM Hilbert-eigenform varieties, $4$-cusp punctured-line tripod-filling weight preservation (with $p=3$ rigid planes and tame inertia Frobenius density), and dyadic pro-$2$ section localization statements on $y^2 = x(x^2 + 8)$.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 5/14, Tower 14/21]</span></div>
       </article>
       <article class="topic-card" id="T445">
@@ -1436,6 +1670,24 @@
         <div style="margin-top:0.4rem;">Formulates non-archimedean unfolded $\mathrm{GL}_{m+1}\times\mathrm{GL}_m$ torus Laurent series, algebraic torus Whittaker families, and infinite unit-circle root-rotation lemmas proving local $\gamma$-factor multiplicativity and pole matching.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (28/34 modules in closure via <code>EveryPlace</code> and <code>Proofs</code>)</span></div>
       </article>
+      <article class="topic-card" id="T490">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T490.html"><strong>T490 <code>AnabelianGeometry.ProPGrothendieckConjecture.OpenImageReduction</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">8 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">12 files · 1,043 lines · 81 decls</span>
+            · <a href="topics/T490.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T490">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T490/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPGrothendieckConjecture/OpenImageReduction" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Proves pro-$\Sigma$ closed-surface and free Nielsen--Schreier subgroup inheritance ($p \in \Sigma$, $p \neq 2$), reduces open-image arbitrary-dimension variety Galois homomorphisms across six closed-surface and free hypothesis families to surjective curve quotients, and proves unique geometricity of pro-$\Sigma$ curve-group isomorphisms over sub-$p$-adic fields.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 9/12, Forms 1/6, ProP 10/14, Tower 14/21]</span></div>
+      </article>
       <article class="topic-card" id="T505">
         <div class="card-head">
           <div class="card-title">
@@ -1562,6 +1814,24 @@
         <div style="margin-top:0.4rem;">Formulates Hilbert--Schmidt spectral completeness of $K_\infty$-finite <code>Pure</code> cusp forms, Gross--Reeder simple supercuspidal types $(J_v,\chi_v,g_v)$ forcing local cuspidality, and unipotent coset majorants for converse theorems.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (10/10 modules in closure via <code>EveryPlace</code> and <code>Proofs</code>)</span></div>
       </article>
+      <article class="topic-card" id="T529">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T529.html"><strong>T529 <code>AutomorphicForms.GeneralLinear.JacquetFunctionals</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">15 files · 546 lines · 167 decls</span>
+            · <a href="topics/T529.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T529">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T529/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/JacquetFunctionals" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates differential exponent-lowering operators, open-Bruhat-cell principal-series extensions, and rank-inductive uniqueness of archimedean Whittaker functionals on $\mathrm{GL}_n(\mathbb{R})$ and $\mathrm{GL}_n(\mathbb{C})$ principal series.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (10/15 modules in closure via <code>EveryPlace</code> and <code>Proofs</code>)</span></div>
+      </article>
       <article class="topic-card" id="T533">
         <div class="card-head">
           <div class="card-title">
@@ -1579,6 +1849,24 @@
         </div>
         <div style="margin-top:0.4rem;">Deduces Faltings--Tate semisimplicity and correspondence generation of the Galois commutant on $\bigoplus_{i &lt; r} H^1_{\mathrm{\acute{e}t}}(C_i, \mathbb{Q}_p)$ (and its $\mathbb{C}_p$-base change) for families of complete curves over $\overline{\mathbb{Q}}$ by comparing $p$-adic curve $H^1$ lattices with $p$-primary Picard torsion pushforwards.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 8/12, Forms 0/6, ProP 5/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T538">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T538.html"><strong>T538 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">5 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">4 files · 413 lines · 74 decls</span>
+            · <a href="topics/T538.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T538">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T538/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/ThickLeaves" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Defines multivariable power-series-fraction-field &quot;thick leaf&quot; Fox--Sen differential modules coupling weight-$1$ and negative-weight directions and assembles the holonomy-count proof eliminating negative Hodge--Tate weights on closed pro-$p$ surface groups ($p \ge 3$).</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
       </article>
       <article class="topic-card" id="T546">
         <div class="card-head">
@@ -1616,6 +1904,24 @@
         <div style="margin-top:0.4rem;">Formulates motivic quasi-finite families, Legendre elliptic-pencil trace hypotheses, and $2$-isogeny AGM chains for the birational section conjecture over number fields, and proves residue-field Frobenius lemmas and the Dirichlet-density-$1$ filter algebra.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 10/12, Forms 1/6, ProP 10/14, Tower 14/21]</span></div>
       </article>
+      <article class="topic-card" id="T560">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T560.html"><strong>T560 <code>AnabelianGeometry.ProPGrothendieckConjecture.MultiplicityOne</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">5 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">5 files · 212 lines · 37 decls</span>
+            · <a href="topics/T560.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T560">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T560/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ProPGrothendieckConjecture/MultiplicityOne" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates strong, Frobenius-density, and positive-Haar-measure multiplicity-one criteria ($p \neq 2$) characterizing when an outer pro-$p$ surface-group Galois extension arises from a $K$-form of a curve, and proves vanishing of algebraic matrix coefficients on square-zero unipotents in the $\mathbb{C}_p$-span of $p$-adic logarithms of a profinite group image.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 0/4, RL 0/12, Forms 0/6, ProP 5/14, Tower 0/21]</span></div>
+      </article>
       <article class="topic-card" id="T564">
         <div class="card-head">
           <div class="card-title">
@@ -1633,6 +1939,24 @@
         </div>
         <div style="margin-top:0.4rem;">Unconditional proof of Serre&#x27;s open-image uniformity theorem for non-CM elliptic curves over $\mathbb{Q}$ ($p &gt; 2^{2^{142}}$) and over any number field $F$ ($\mathrm{SL}_2(\mathbb{F}_p) \subseteq \operatorname{Im}\bar\rho_{E,p}$, and full $\mathrm{GL}_2(\mathbb{F}_p)$ for $p \nmid \Delta_F$, above $p &gt; 2^{2^{141}}[F:\mathbb{Q}]^4$) from the slope-$3$ Witt-jet $abc$ bound in <code>GaussianModel.AbcAndZeta</code></div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; feeds Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Main (hence riemann_hypothesis_automorphic_and_sato_tate, grandRiemann); reach 17/17 decls across all 29</span></div>
+      </article>
+      <article class="topic-card" id="T578">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T578.html"><strong>T578 <code>AutomorphicForms.GeneralLinear.LocalIntertwining</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">6 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">5 files · 138 lines · 29 decls</span>
+            · <a href="topics/T578.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T578">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T578/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/LocalIntertwining" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates stabilized finite-ball non-archimedean simple-reflection intertwining operators $(1-\chi)M_i$, their $(1-b/(q_v a))$ Whittaker scaling, flat Laurent principal-series families, and local pair rational-series pole identities.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (5/5 modules in closure via <code>EveryPlace</code> and <code>Proofs</code>)</span></div>
       </article>
       <article class="topic-card" id="T585">
         <div class="card-head">
@@ -1868,6 +2192,42 @@
         <div style="margin-top:0.4rem;">First summit assembly module combining <code>Crossing.IsForm.coefficientIn</code> with the rank-$3$ Tate-isogeny origin and <code>RamanujanBound.Main.ramanujan</code> to prove <code>SteinbergForms.geometry</code>, <code>SteinbergForms.claims</code>, and <code>SteinbergForms.virtualCovers</code></div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>direct: none; closure: 23/29</span></div>
       </article>
+      <article class="topic-card" id="T676">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T676.html"><strong>T676 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.LocalTheoremFromWeights</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">7 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1 files · 21 lines · 8 decls</span>
+            · <a href="topics/T676.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T676">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T676/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/LocalTheoremFromWeights.lean" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Capstone 21-line assembly module instantiating the 13-part closed-surface-modulo-cusps bundle from T172 into T085 to discharge the complete-curve local recognition theorem, its {0, 1} Hodge--Tate equivalence, and the closed pro-$p$ surface-group theorem.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 9/12, Forms 0/6, ProP 7/14, Tower 14/21]</span></div>
+      </article>
+      <article class="topic-card" id="T679">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T679.html"><strong>T679 <code>AutomorphicForms.GeneralLinear.SaturatedPlaceSets</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">2 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">2 files · 20 lines · 2 decls</span>
+            · <a href="topics/T679.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T679">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T679/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/SaturatedPlaceSets" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates cofinality of rational-integer-divisibility saturated place sets <code>LevelPlaces</code> in $\mathrm{Finset}(\mathrm{Pl}\,K)$ and its reduction to <code>NumberFieldPlaces.St_q1</code> and <code>St_q3</code>.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/2 modules in closure via <code>SolubleTowers</code>, <code>StandardFunctionalEquation</code>, and <code>EveryPlace</code>)</span></div>
+      </article>
       <article class="topic-card" id="T682">
         <div class="card-head">
           <div class="card-title">
@@ -1904,6 +2264,24 @@
         <div style="margin-top:0.4rem;">Refines smooth test-vector families for $0&lt;m&lt;n$ so any $C^\infty$ last-row multiplier $\rho(\mathrm{lastRow}_4(g))$ across mirabolic levels $p&lt;m$ is realized on $\{y_\infty=1\}$ by a single smooth vector $w\in V$.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/1 module in closure via <code>StandardLFunctions</code>, <code>EveryPlace</code>, and <code>Proofs</code>)</span></div>
       </article>
+      <article class="topic-card" id="T684">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T684.html"><strong>T684 <code>AnabelianGeometry.AbsoluteGrothendieckConjecture.LocalTheoremMarkedExtensions</code></strong></a>
+            <span class="badge badge-p2" style="margin-left:0.35rem;">Priority 2</span>
+            <span class="badge badge-ok">4 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1 files · 17 lines · 4 decls</span>
+            · <a href="topics/T684.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_1_AnabelianGeometry.html#T684">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T684/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/AbsoluteGrothendieckConjecture/LocalTheoremMarkedExtensions.lean" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Combines <code>NodalCurves</code>, <code>NonsplitLocalTheorem</code>, and <code>SmoothCurveNoNode</code> to prove unconditionally for $p \neq 2$ the bidirectional smooth punctured marked-extension local theorem (<code>le_iff</code>), its geometric converse (<code>le_conv</code>), a smooth surface-group witness (<code>le_inst</code>), and nodal branch-point production (<code>NodalStatement</code>).</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>section_conjecture_theorem [SC 3/4, RL 12/12, Forms 6/6, ProP 11/14, Tower 14/21]</span></div>
+      </article>
       <article class="topic-card" id="T689">
         <div class="card-head">
           <div class="card-title">
@@ -1921,6 +2299,24 @@
         </div>
         <div style="margin-top:0.4rem;">Formulates existence of archimedean ($\mathbb{R},\mathbb{C}$) and non-archimedean ($k_v$) Harish-Chandra spherical majorants $\Xi$ on $\mathrm{GL}_{m+1}$ and deduces $L^{2+\varepsilon}(\mathrm{SL}_{m+1})$ matrix-coefficient integrability from $\Xi$-bounds <code>XiB</code>.</div>
         <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/1 module in closure via <code>TemperedEverywhere</code>, <code>EveryPlace</code>, and <code>Proofs</code>)</span></div>
+      </article>
+      <article class="topic-card" id="T690">
+        <div class="card-head">
+          <div class="card-title">
+            <a href="topics/T690.html"><strong>T690 <code>AutomorphicForms.GeneralLinear.InducedParameters</code></strong></a>
+            <span class="badge badge-p3" style="margin-left:0.35rem;">Priority 3</span>
+            <span class="badge badge-ok">3 entries</span>
+          </div>
+          <div class="card-links">
+            <span class="mono" style="color:var(--fg-muted);">1 files · 16 lines · 1 decls</span>
+            · <a href="topics/T690.html#4-the-proofs-worked-through"><strong>Read the proof discussion →</strong></a>
+            · <a href="maps/MAP_5_AutomorphicForms_PCurvature_Reciprocity_ZilberPink.html#T690">Map summary</a>
+            · <a href="https://github.com/KokunoYumeto/gln-atlas/blob/main/topics/T690/ROWS.tsv" target="_blank" rel="noopener">ROWS.tsv ↗</a>
+            · <a href="https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/InducedParameters" target="_blank" rel="noopener">Lean source ↗</a>
+          </div>
+        </div>
+        <div style="margin-top:0.4rem;">Formulates the formal Satake projection formula $\mathrm{ind}_K(a\otimes\mathrm{res}_K\beta)=\mathrm{ind}_K(a)\otimes\beta$, shift/conjugation compatibility, $w\mid v$ locality, and unramified degree $[K:F]n$ away from $\mathrm{disc}(K)$.</div>
+        <div class="card-meta-row"><strong>Results fed:</strong> <span>indirect: 16+ <code>Results</code> theorems (1/1 module in closure via <code>TemperedProducts</code>, <code>EveryPlace</code>, and <code>Proofs</code>)</span></div>
       </article>
     </div>
 
