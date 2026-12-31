@@ -228,10 +228,10 @@
 4. T. Barnet-Lamb, T. Gee, D. Geraghty, and R. Taylor, *Potential automorphy and change of weight*, Annals of Mathematics (2) 179 (2014), no. 2, 501--609.
 5. C. Breuil, B. Conrad, F. Diamond, and R. Taylor, *On the modularity of elliptic curves over $\mathbf{Q}$: wild $3$-adic exercises*, Journal of the American Mathematical Society 14 (2001), no. 4, 843--939.
 6. A. Caraiani, *Local-global compatibility and the action of monodromy on nearby cycles*, Duke Mathematical Journal 161 (2012), no. 12, 2311--2413.
-7. L. Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de $\mathrm{GL}(n)$*, Publications Mathématiques de l'IHÉS 73 (1991), 97--145.
-8. L. Clozel, M. Harris, and R. Taylor, *Automorphy for some $l$-adic lifts of automorphic mod $l$ Galois representations*, Publications Mathématiques de l'IHÉS 108 (2008), 1--181.
-9. J. W. Cogdell, H. H. Kim, I. I. Piatetski-Shapiro, and F. Shahidi, *Functoriality for the classical groups*, Publications Mathématiques de l'IHÉS 99 (2004), 163--233.
-10. J. W. Cogdell and I. I. Piatetski-Shapiro, *Converse theorems for $\mathrm{GL}_n$*, Publications Mathématiques de l'IHÉS 79 (1994), 157--214.
+7. L. Clozel, *Repr\'esentations galoisiennes associ\'ees aux repr\'esentations automorphes autoduales de $\mathrm{GL}(n)$*, Publications Math\'ematiques de l'IH\'ES 73 (1991), 97--145.
+8. L. Clozel, M. Harris, and R. Taylor, *Automorphy for some $l$-adic lifts of automorphic mod $l$ Galois representations*, Publications Math\'ematiques de l'IH\'ES 108 (2008), 1--181.
+9. J. W. Cogdell, H. H. Kim, I. I. Piatetski-Shapiro, and F. Shahidi, *Functoriality for the classical groups*, Publications Math\'ematiques de l'IH\'ES 99 (2004), 163--233.
+10. J. W. Cogdell and I. I. Piatetski-Shapiro, *Converse theorems for $\mathrm{GL}_n$*, Publications Math\'ematiques de l'IH\'ES 79 (1994), 157--214.
 11. D. Flath, *Decomposition of representations into tensor products*, in *Automorphic Forms, Representations and $L$-Functions* (Proc. Sympos. Pure Math., Oregon State Univ., Corvallis, Ore., 1977), Part 1, Proceedings of Symposia in Pure Mathematics, Vol. 33, American Mathematical Society, Providence, RI, 1979, pp. 179--183.
 12. N. Freitas, B. V. Le Hung, and S. Siksek, *Elliptic curves over real quadratic fields are modular*, Inventiones Mathematicae 201 (2015), no. 1, 159--206.
 13. B. H. Gross and M. Reeder, *Arithmetic invariants of discrete Langlands parameters*, Duke Mathematical Journal 154 (2010), no. 3, 431--508.
