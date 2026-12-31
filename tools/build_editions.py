@@ -1275,8 +1275,40 @@ _PROSE_ACCENT_PAIRS = [
 ]
 
 
+_HYBRID_SPAN_TOKEN_RE = re.compile(
+    r"(?P<math>(?<!\\)\$[^$\n]+?(?<!\\)\$)"
+    r"|(?P<code>`[^`\n$]+?`)"
+    r"|(?P<hybrid>`(?P<hbody>[^`\n$]*\\[A-Za-z]+[^`\n$]*)\$)"
+)
+
+
+def _fix_hybrid_code_math_lines(md_text):
+    """Repair rare single-line typos where a math span opened with ` and closed with $ (e.g. T221, T263)."""
+    fixed_lines = []
+    for line in md_text.split("\n"):
+        if line.count("`") % 2 == 1 and len(re.findall(r"(?<!\\)\$", line)) % 2 == 1:
+            out = []
+            pos = 0
+            repaired = False
+            for m in _HYBRID_SPAN_TOKEN_RE.finditer(line):
+                out.append(line[pos : m.start()])
+                if m.group("hybrid") and not repaired:
+                    out.append("$" + m.group("hbody") + "$")
+                    repaired = True
+                else:
+                    out.append(m.group(0))
+                pos = m.end()
+            out.append(line[pos:])
+            candidate = "".join(out)
+            if repaired and candidate.count("`") % 2 == 0 and len(re.findall(r"(?<!\\)\$", candidate)) % 2 == 0:
+                line = candidate
+        fixed_lines.append(line)
+    return "\n".join(fixed_lines)
+
+
 def _normalize_prose_accents_for_web(md_text):
     """Convert raw LaTeX prose quotes/accents (such as ``...'', \\`a, \\`e) outside $...$ math before Markdown scanning."""
+    md_text = _fix_hybrid_code_math_lines(md_text)
     parts = re.split(r"(\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$)", md_text)
     out = []
     for idx, part in enumerate(parts):
